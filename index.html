@@ -139,6 +139,8 @@ button { cursor:pointer; font-family:inherit; }
 .home-contact-label { font-size:11px; letter-spacing:0.24em; opacity:0.6; margin:0 0 8px; }
 .home-contact-link { display:block; font-size:16px; opacity:0.85; margin-bottom:5px; letter-spacing:0.04em; transition:opacity 0.25s; }
 .home-contact-link:hover { opacity:1; }
+.home-docs-label { margin-top:22px; }
+.home-ai-note { font-size:13px; line-height:1.7; opacity:0.7; max-width:640px; margin:34px 0 0; letter-spacing:0.01em; }
 .home-divider-line {
   height:1px; background:rgba(var(--ink-rgb),0.1); margin-bottom:24px;
   transform:scaleX(0); transform-origin:left;
@@ -416,6 +418,11 @@ body, .navbar, .project-tile, #skill-detail-panel { transition:background-color 
         <a class="home-contact-link" href="tel:7174228560">(717) 422-8560</a>
         <a class="home-contact-link" href="mailto:gaaguilarfilm@gmail.com">gaaguilarfilm@gmail.com</a>
         <a class="home-contact-link" href="https://ubiquitousgabriel.itch.io" target="_blank" rel="noopener">ubiquitousgabriel.itch.io</a>
+        <a class="home-contact-link" href="https://www.linkedin.com/in/gabriel-aguilar-195295187/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="home-contact-link" href="https://github.com/UbiquitousGabriel" target="_blank" rel="noopener">GitHub</a>
+        <p class="home-contact-label home-docs-label">DOCUMENTS</p>
+        <a class="home-contact-link" href="assets/pdfs/Gabriel_Aguilar_Cover_Letter.pdf" target="_blank" rel="noopener">Cover letter (PDF)</a>
+        <a class="home-contact-link" href="#" onclick="openExperience(2);return false;">R&eacute;sum&eacute;s: Film, Theater, Creative Technology</a>
       </div>
 
     </div>
@@ -429,6 +436,12 @@ body, .navbar, .project-tile, #skill-detail-panel { transition:background-color 
       <button class="home-tag" onclick="openExperience(1)">Theater</button>
       <button class="home-tag" onclick="openExperience(2)">Creative Technology</button>
     </div>
+    <p class="home-ai-note">
+      <span class="home-contact-label">AI COLLABORATION</span><br>
+      I build with AI tools and say so. This site, my r&eacute;sum&eacute;s and my cover letter were developed with Claude (Anthropic),
+      which helped with code, layout and drafting. Project pages credit Claude where it assisted. The work, the decisions and
+      every credit listed are my own; production photos belong to their photographers and are credited under each image.
+    </p>
   </div>
 </div>
 
