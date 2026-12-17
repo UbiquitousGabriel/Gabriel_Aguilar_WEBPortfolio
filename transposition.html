@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#060606"/>
+<title>Transposition of the Stage | Gabriel Aguilar</title>
+<meta name="description" content="Mark Antony's funeral oration, performed through a live digital double in a Roman Senate. BTech culmination by Gabriel A. Aguilar, CUNY City Tech, 2026."/>
+<link rel="icon" href="favicon.ico" sizes="any"/>
+<style>
+@font-face{font-family:'Cormorant Garamond';font-weight:500;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:700;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(assets/fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(assets/fonts/inter-latin-600-normal.woff2) format('woff2')}
+.deck section {
+  padding: 128px;
+  background: #120D0C;
+  color: #F3ECE2;
+  font-family: 'Inter', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+.deck section.light { background: #F3ECE2; color: #1A1312; }
+.deck section.deep { background: #1C1413; }
+.deck section.red { background: #7E1716; color: #F7EFE4; }
+
+.deck section h2.big { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 120px; font-weight: 600; line-height: 1.0; margin: 0; }
+.deck h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 72px; font-weight: 600; line-height: 1.05; margin: 0 0 40px; }
+.deck h3 { font-family: 'Inter', Arial, sans-serif; font-size: 32px; font-weight: 600; line-height: 1.25; margin: 0 0 16px; }
+
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: #C9A45C; margin: 0 0 20px; }
+.light .eyebrow { color: #9E2420; }
+.red .eyebrow { color: #F0D9A8; }
+
+.lede { font-size: 44px; line-height: 1.3; color: #E6DCD0; margin: 0; }
+.light .lede { color: #2E2523; }
+.body { font-size: 32px; line-height: 1.45; color: #CFC5BA; margin: 0; }
+.light .body { color: #4A3F3B; }
+.small { font-size: 24px; line-height: 1.45; color: #ADA095; margin: 0; }
+.light .small { color: #5E524C; }
+.gold { color: #C9A45C; }
+.light .gold { color: #9E2420; }
+
+.rule { width: 120px; height: 4px; background: #B3261E; margin: 40px 0; }
+
+/* layouts */
+.split { display: grid; grid-template-columns: 640px 960px; gap: 64px; flex: 1; align-items: center; }
+.split-r { display: grid; grid-template-columns: 960px 640px; gap: 64px; flex: 1; align-items: center; }
+.col { display: flex; flex-direction: column; gap: 28px; }
+.row { display: flex; gap: 32px; }
+.grow { flex: 1; }
+
+.cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+.cards2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.card { background: #1C1413; border-top: 4px solid #B3261E; padding: 40px; }
+.deep .card { background: #2A1E1C; }
+.light .card { background: #E8DDCE; }
+.card .tag { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 72px; font-weight: 600; line-height: 1; color: #C9A45C; margin: 0 0 24px; }
+.light .card .tag { color: #9E2420; }
+.card .cbody { font-size: 28px; line-height: 1.45; color: #CFC5BA; margin: 0; }
+.light .card .cbody { color: #4A3F3B; }
+
+.stats { display: flex; flex-direction: column; gap: 40px; }
+.statrow { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+.stat .num { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 120px; font-weight: 600; line-height: 1; color: #C9A45C; margin: 0 0 8px; }
+.light .stat .num { color: #9E2420; }
+.stat .lbl { font-size: 28px; line-height: 1.35; color: #CFC5BA; margin: 0; }
+.light .stat .lbl { color: #4A3F3B; }
+
+.pic { border-radius: 6px; object-fit: cover; }
+.shot { border-radius: 6px; object-fit: contain; background: #0B0807; }
+.light .shot { background: #1A1312; }
+.cap { font-size: 24px; line-height: 1.35; color: #ADA095; margin: 12px 0 0; }
+.light .cap { color: #5E524C; }
+
+.chip { font-size: 24px; font-weight: 600; padding: 12px 20px; border-radius: 6px; background: #2A1E1C; color: #F3ECE2; margin: 0; }
+.light .chip { background: #E8DDCE; color: #1A1312; }
+
+.dtable { font-size: 26px; color: #CFC5BA; width: 100%; }
+.light .dtable { color: #2E2523; }
+.dtable tr.head { background: #2A1E1C; }
+.light .dtable tr.head { background: #E0D3C1; }
+
+.bullets { font-size: 28px; line-height: 1.45; color: #CFC5BA; margin: 0; padding-left: 36px; }
+.light .bullets { color: #4A3F3B; }
+.bullets li { margin: 0 0 14px; }
+
+/* cover */
+.cover-img { position: absolute; left: 960px; top: 0; width: 960px; height: 1080px; object-fit: cover; }
+.cover-fade { position: absolute; left: 960px; top: 0; width: 480px; height: 1080px; background: linear-gradient(90deg, #120D0C 0%, rgba(18,13,12,0) 100%); }
+.cover-text { width: 800px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.byline { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 44px; font-weight: 600; color: #F3ECE2; margin: 0 0 8px; }
+
+.quote { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 120px; font-weight: 600; line-height: 1.05; margin: 0; }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+.rise { animation: rise 700ms ease-out both; animation-delay: calc(var(--i, 0) * 140ms); }
+.fade { animation: fadein 900ms ease-out both; }
+
+/* CHI / BBS additions */
+.chi-logo { width: 410px; height: 60px; object-fit: contain; border-radius: 6px; }
+.cover-foot { position: absolute; left: 128px; bottom: 56px; width: 820px; display: flex; align-items: center; gap: 24px; }
+.cover-foot .small { width: 380px; }
+.quad { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.quad .pair { background: #E8DDCE; border-left: 4px solid #9E2420; padding: 24px 28px; }
+.quad .pair h3 { font-size: 28px; margin: 0 0 8px; }
+.quad .pair .cbody { font-size: 24px; line-height: 1.4; color: #4A3F3B; margin: 0; }
+.homes .card .tag { font-size: 24px; font-family: 'Inter', Arial, sans-serif; letter-spacing: 3px; text-transform: uppercase; margin: 0 0 16px; }
+.thanks-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 48px; }
+.thanks-cols h3 { color: #C9A45C; font-size: 28px; margin: 0 0 16px; }
+.thanks-cols .bullets { font-size: 24px; padding-left: 28px; }
+.thanks-cols .bullets li { margin: 0 0 10px; }
+
+html{scroll-behavior:smooth} body{margin:0;background:#060606;color:#ede0c4;font-family:'Inter',Arial,sans-serif}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;gap:16px;padding:18px 4vw;background:rgba(6,6,6,.94);border-bottom:1px solid #2a2620;font-size:13px;letter-spacing:1px}
+.top nav{display:flex;gap:22px;flex-wrap:wrap} a{color:#ede0c4} .top a{text-decoration:none} .top a:hover{text-decoration:underline}
+main{max-width:1280px;margin:0 auto;padding:48px 4vw 96px}
+.intro h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(38px,6vw,76px);line-height:1.02;margin:0 0 18px;color:#f2ede4}
+.intro p{font-size:18px;line-height:1.6;max-width:760px;margin:0 0 16px} .intro .links{display:flex;gap:10px 24px;flex-wrap:wrap;font-size:15px}
+.film{width:100%;display:block;aspect-ratio:16/9;background:#000;margin-top:32px}
+.note{font-size:14px;line-height:1.5;color:#ada095;margin:10px 0 0}
+.deck>h2.part{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:44px;margin:72px 0 24px;scroll-margin-top:70px;color:#f2ede4}
+.frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;margin-top:24px;background:#120D0C}
+.frame>section{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;transform:scale(var(--s,.6));overflow:hidden}
+.frame>section#showproof,.frame>section#gsplat4d{padding-top:100px;padding-bottom:100px}
+.frame video{width:100%;height:100%;object-fit:contain}
+.rise,.fade{animation:none}
+@media(max-width:760px){
+ .frame{aspect-ratio:auto;overflow:visible} .frame>section{position:relative;width:auto;height:auto;transform:none;padding:28px 20px!important}
+ .frame>section#opening{padding:0!important;aspect-ratio:16/9}
+ .deck section *{max-width:100%!important;box-sizing:border-box}
+ .deck section div:not(.cover-fade):not(.rule),.deck section p{width:auto!important}
+ .deck .split,.deck .split-r,.deck .cards,.deck .cards2,.deck .statrow,.deck .quad,.deck .thanks-cols{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:20px!important}
+ .deck .row{flex-direction:column;gap:20px!important} .deck .col{gap:16px!important}
+ .deck section img{width:100%!important;height:auto!important;max-height:70vh;object-fit:contain}
+ .deck .cover-img{position:static;margin-bottom:20px} .cover-fade{display:none!important} .deck .cover-foot{position:static;flex-wrap:wrap;margin-top:20px}
+ .deck section h2,.deck section h2.big{font-size:34px!important;margin-bottom:18px!important} .deck .quote{font-size:38px!important}
+ .deck h3{font-size:19px!important} .deck .lede{font-size:20px!important} .deck .body,.deck .cbody,.deck .bullets,.deck .stat .lbl{font-size:16px!important}
+ .deck .eyebrow{font-size:12px;letter-spacing:2px} .deck .small,.deck .cap,.deck .chip{font-size:14px!important} .deck .byline{font-size:24px}
+ .deck .stat .num{font-size:54px!important} .deck .card{padding:20px} .deck .card .tag{font-size:36px;margin-bottom:10px} .deck .homes .card .tag{font-size:12px}
+ .deck .dtable{font-size:13px!important;display:block;overflow-x:auto} .deck .dtable td,.deck .dtable th{padding:6px!important;min-width:90px;font-size:13px!important}
+ .deck .rule{margin:20px 0}
+}
+</style></head><body>
+<header class="top"><a href="index.html#portfolio">&larr; G. Aguilar, Portfolio</a><nav><a href="#film">Film</a><a href="#part-1">The show</a><a href="#part-2">How it was built</a></nav></header>
+<main>
+<div class="intro"><h1>Transposition of the Stage: The Digitization of Live Theater</h1>
+<p>An actor performs Mark Antony's funeral oration from <i>Julius Caesar</i> in an ordinary room. Two webcams read the face and body, and a digital double follows in real time on the steps of a Roman Senate in Unreal Engine 5.8.</p>
+<p>BTech culmination, Emerging Media Technologies, CUNY City Tech, 2026.</p>
+<p class="links"><a href="assets/pdfs/GAA_IntegrationTest05_FaceBodyCapture.pdf">Report: Face and body capture</a><a href="assets/pdfs/GAA_TechnicalReport06_PerformanceOptimization.pdf">Report: Performance optimization</a><a href="assets/pdfs/GAA_TechnicalReport07_ShowControl.pdf">Report: Show control</a></p></div>
+<video id="film" class="film" controls playsinline preload="metadata" poster="assets/images/caesar/57115c99.webp" src="assets/video/friends-romans-opening-silent.mp4"></video>
+<p class="note">The opening minute, lip-synced from audio with MetaHuman Animator. Shown without sound: the working audio is a reference reading, to be replaced by my own recording.</p>
+<div class="deck">
+<h2 class="part" id="part-1">Part I: the show</h2>
+<div class="frame" data-n="1"><section id="cover" style="padding:128px 128px 176px">
+<img loading="lazy" class="cover-img fade" src="assets/images/caesar/c6f0ac96.webp" alt="Extreme close-up of the MetaHuman performer speaking on the steps of the Roman Senate">
+<div class="cover-fade"></div>
+<div class="cover-text">
+<p class="eyebrow">Transposition of the Stage</p>
+<h2 class="big" style="font-size:104px">The Digitization of Live Theater</h2>
+<div class="rule"></div>
+<p class="lede">Julius Caesar: Mark Antony’s funeral oration, performed live in a digital Roman Senate</p>
+<p class="byline" style="margin-top:28px">Gabriel A. Aguilar</p>
+<p class="small">BTech, Emerging Media Technologies · CUNY City Tech · 2026</p>
+</div>
+<div class="cover-foot">
+<img loading="lazy" class="chi-logo" src="assets/images/caesar/984fd2c4.webp" alt="Center for Holistic Integration logo: a brushstroke leading into the letters CHI">
+<p class="small">A Balanced Blended Space project at the Center for Holistic Integration</p>
+</div>
+
+</section>
+</div>
+<div class="frame" data-n="2"><section id="question" class="deep">
+<div class="grow"></div>
+<p class="eyebrow">The question</p>
+<h2 class="big" class="rise" style="width:1500px">What happens to theater when the stage becomes software?</h2>
+<div class="rule"></div>
+<p class="lede rise" style="--i:2; width:1300px">This project puts a live actor inside ancient Rome without building a single set.</p>
+<div class="grow"></div>
+
+</section>
+</div>
+<div class="frame" data-n="3"><section id="bbs" class="light">
+<p class="eyebrow">The framework</p>
+<h2>Part of Balanced Blended Space</h2>
+<div class="split" style="grid-template-columns:600px 1000px; align-items:start">
+<div class="col" style="gap:28px">
+<p class="body"><i>“A universal framework for describing how communication flows through and between the physical, virtual, and conceptual realities we inhabit.”</i></p>
+<p class="body">Balanced Blended Space (BBS) was developed by Prof. David Smith at City Tech’s Center for Holistic Integration (CHI). Its test bed, the Blended Reality Performance System, uses the performing arts as a low-risk place to try blended systems. This project is one of those tests.</p>
+</div>
+<div class="col" style="gap:20px">
+<p class="small" style="font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#9E2420">This project, read through BBS</p>
+<div class="quad">
+<div class="pair rise" style="--i:0"><h3>Physical ⟷ Virtual</h3><p class="cbody">An actor in a plain room; his double on the steps of a Roman Senate.</p></div>
+<div class="pair rise" style="--i:1"><h3>Cognitive ⟷ Computational</h3><p class="cbody">The actor’s choices; the solver that turns them into animation.</p></div>
+<div class="pair rise" style="--i:2"><h3>Sense ⟷ Sense</h3><p class="cbody">Voice and face become data, and data becomes a face again.</p></div>
+<div class="pair rise" style="--i:3"><h3>Mediation pathway</h3><p class="cbody">Webcam → Live Link → Unreal → projector: every hop documented.</p></div>
+</div>
+</div>
+</div>
+
+</section>
+</div>
+<div class="frame" data-n="4"><section id="homes" class="deep">
+<p class="eyebrow">Where it lives</p>
+<h2>One project, three CHI efforts</h2>
+<div class="grow"></div>
+<div class="cards homes">
+<div class="card rise" style="--i:0">
+<p class="tag">BBS · Self-Aware Room</p>
+<h3>The webcam as a sensor</h3>
+<p class="cbody">The Self-Aware Room treats a room as something that can perceive. Here two ordinary webcams read the actor’s face and body and pass what they sense to the show.</p>
+</div>
+<div class="card rise" style="--i:1">
+<p class="tag">BBS · Virtual Twin</p>
+<h3>A twin of the performer and the place</h3>
+<p class="cbody">The actor gets a digital double, and the stage becomes a digital Senate. This project is the Virtual Twin strand of Balanced Blended Space.</p>
+</div>
+<div class="card rise" style="--i:2; border-top-color:#C9A45C">
+<p class="tag">CHI · UNESCO Meta-Project</p>
+<h3>Heritage that can be performed</h3>
+<p class="cbody">CHI’s UNESCO work builds digital twins of heritage sites, such as the Valley of the Temples in Agrigento, and stages performances in them. This pipeline could put a live performer inside those twins.</p>
+</div>
+</div>
+<div class="grow"></div>
+
+</section>
+</div>
+<div class="frame" data-n="5"><section id="idea">
+<p class="eyebrow">The idea</p>
+<div class="split">
+<div class="col">
+<h2 style="margin:0">One actor, two bodies</h2>
+<p class="body">An actor performs Mark Antony’s funeral oration in an ordinary room. Two webcams read his face and his body.</p>
+<p class="body">At the same moment, a digital double speaks the same words on the steps of a Roman Senate, rendered in real time and projected for the audience.</p>
+</div>
+<div>
+<img loading="lazy" class="pic fade" src="assets/images/caesar/eb017bba.webp" alt="The MetaHuman performer gesturing on the temple steps, driven live by webcam tracking" style="width:960px; height:600px">
+<p class="cap">Live tracking test on the school PC: the double follows the actor’s arms and face.</p>
+</div>
+</div>
+
+</section>
+</div>
+<div class="frame" data-n="6"><section id="how" class="light">
+<p class="eyebrow">How it works</p>
+<h2>Three pieces, one performance</h2>
+<div class="grow"></div>
+<div class="cards">
+<div class="card rise" style="--i:0">
+<p class="tag">01</p>
+<h3>The actor</h3>
+<p class="cbody">A live performer in a plain room. One webcam reads his face; a second reads his body. No suit, no markers.</p>
+</div>
+<div class="card rise" style="--i:1">
+<p class="tag">02</p>
+<h3>The double</h3>
+<p class="cbody">A MetaHuman in Unreal Engine 5.8 that copies every expression and gesture, about 70 times a second.</p>
+</div>
+<div class="card rise" style="--i:2">
+<p class="tag">03</p>
+<h3>The stage</h3>
+<p class="cbody">A Roman Senate with cameras, cues and scene changes, run by a technician like any theater show.</p>
+</div>
+</div>
+<div class="grow"></div>
+
+</section>
+</div>
+<div class="frame" data-n="7"><section id="world">
+<p class="eyebrow">The stage</p>
+<h2>The world: a Roman Senate</h2>
+<div class="row">
+<div>
+<img loading="lazy" class="pic fade" src="assets/images/caesar/7244bbf2.webp" alt="Medium shot of the performer standing on the temple steps in front of bronze doors and columns" style="width:816px; height:459px">
+<p class="cap">The temple steps, where the speech is given.</p>
+</div>
+<div>
+<img loading="lazy" class="pic fade" src="assets/images/caesar/18b8db50.webp" alt="The Senate gardens with cypress trees, flower beds and red columns" style="width:816px; height:459px">
+<p class="cap">The gardens and colonnades around the Senate.</p>
+</div>
+</div>
+<div class="grow"></div>
+<p class="body" style="width:1500px">A purchased Roman Forum and Senate environment, trimmed and relit so it can run live: a four-column temple, its steps, and a forum plaza in front of it.</p>
+
+</section>
+</div>
+<div class="frame" data-n="8"><section id="performer" class="deep">
+<p class="eyebrow">The double</p>
+<h2>The digital performer</h2>
+<div class="row">
+<img loading="lazy" class="pic rise" style="--i:0; width:533px; height:420px" src="assets/images/caesar/03eed2be.webp" alt="Full-body view of the MetaHuman performer on the temple steps">
+<img loading="lazy" class="pic rise" style="--i:1; width:533px; height:420px" src="assets/images/caesar/bb8eedbe.webp" alt="Extreme close-up of the performer’s eyes and mouth">
+<img loading="lazy" class="pic rise" style="--i:2; width:533px; height:420px" src="assets/images/caesar/960743a6.webp" alt="Left profile of the performer against the forum buildings">
+</div>
+<div class="grow"></div>
+<p class="lede" style="width:1500px">A MetaHuman, a photoreal digital human from Epic Games, seen here through three of the five cameras that follow him wherever he stands.</p>
+
+</section>
+</div>
+<div class="frame" data-n="9"><section id="live">
+<p class="eyebrow">Performed live</p>
+<h2>Live, with no suit and no markers</h2>
+<div class="split-r">
+<img loading="lazy" class="pic fade" src="assets/images/caesar/eb017bba.webp" alt="The performer mid-gesture on the Senate steps during a live tracking test" style="width:960px; height:600px">
+<div class="stats" style="gap:20px">
+<div class="stat rise" style="--i:0"><p class="num">2</p><p class="lbl">ordinary webcams: one for the face, one for the body</p></div>
+<div class="stat rise" style="--i:1"><p class="num">≈70</p><p class="lbl">frames per second in the show build</p></div>
+<div class="stat rise" style="--i:2"><p class="num">0</p><p class="lbl">motion-capture suits or markers</p></div>
+</div>
+</div>
+
+</section>
+</div>
+<div class="frame" data-n="10"><section id="calling" class="light">
+<p class="eyebrow">Show control</p>
+<div class="split">
+<div class="col">
+<h2 style="margin:0">Calling the show</h2>
+<p class="body">A technician runs the whole performance from one screen, the way a stage manager calls cues.</p>
+<p class="body">Press <b>GO</b>: the camera cuts, the scene changes, the sound plays, and the panel confirms that Unreal actually did it.</p>
+</div>
+<div>
+<img loading="lazy" class="shot fade" src="assets/images/caesar/3a1423d4.webp" alt="The operator panel: a GO button, camera tabs, environment and performer switchers, and lens controls" style="width:960px; height:540px">
+<p class="cap">The operator panel, served by TouchDesigner: cameras, lens, environments, performers and cues.</p>
+</div>
+</div>
+
+</section>
+</div>
+<div class="frame" data-n="11"><section id="cameras">
+<p class="eyebrow">Cinematography</p>
+<h2>The camera becomes a director</h2>
+<div class="statrow">
+<div class="stat rise" style="--i:0"><p class="num">7</p><p class="lbl">set cameras around the Senate</p></div>
+<div class="stat rise" style="--i:1"><p class="num">5</p><p class="lbl">cameras that follow the performer</p></div>
+<div class="stat rise" style="--i:2"><p class="num">15</p><p class="lbl">moving shots: push-ins, a dolly zoom, an orbit, a crane, Steadicam</p></div>
+</div>
+<div class="grow"></div>
+<div class="row">
+<img loading="lazy" class="pic fade" src="assets/images/caesar/7244bbf2.webp" alt="Medium shot of the performer" style="width:533px; height:300px">
+<img loading="lazy" class="pic fade" src="assets/images/caesar/57115c99.webp" alt="Front close-up of the performer speaking" style="width:533px; height:300px">
+<img loading="lazy" class="pic fade" src="assets/images/caesar/d9b496d5.webp" alt="Close-up of the performer from a three-quarter angle" style="width:533px; height:300px">
+</div>
+
+</section>
+</div>
+<div class="frame" data-n="12"><section id="costume" class="deep">
+<p class="eyebrow">Costume</p>
+<h2>Dressing Mark Antony</h2>
+<div class="row">
+<img loading="lazy" class="pic rise" style="--i:0; width:400px; height:400px" src="assets/images/caesar/1f24e3fd.webp" alt="Flat preview of the eagle textile: black wool with a gold eagle border">
+<img loading="lazy" class="shot rise" style="--i:1; width:600px; height:400px" src="assets/images/caesar/d270ad2b.webp" alt="The eagle robe fitted on the MetaHuman, front, side and back">
+<img loading="lazy" class="pic rise" style="--i:2; width:600px; height:400px" src="assets/images/caesar/3f830a15.webp" alt="The UE5 mannequin wearing the eagle robe as simulated cloth">
+</div>
+<div class="grow"></div>
+<p class="lede" style="width:1500px">A Roman eagle goldwork textile, designed in Blender, became a robe that hangs from the shoulders and moves with the body through real-time cloth simulation.</p>
+
+</section>
+</div>
+<div class="frame" data-n="13"><section id="cast">
+<p class="eyebrow">New performers</p>
+<div class="split">
+<div class="col">
+<h2 style="margin:0">A growing cast</h2>
+<p class="body">Three new characters generated with Meshy AI and rigged to the MetaHuman skeleton: a golden Caesar, a toga statue and a modern portrait.</p>
+<p class="body">The goal for January: any of them can take the stage, switched from the panel mid-show.</p>
+</div>
+<div class="row" style="gap:0">
+<div class="col" style="gap:0; align-items:center">
+<img loading="lazy" class="rise" style="--i:0; width:320px; height:480px; object-fit:contain" src="assets/images/caesar/0aa8711f.webp" alt="Golden Caesar: a gilded figure in a toga with a laurel wreath">
+<p class="cap">Golden Caesar</p>
+</div>
+<div class="col" style="gap:0; align-items:center">
+<img loading="lazy" class="rise" style="--i:1; width:320px; height:480px; object-fit:contain" src="assets/images/caesar/fdade629.webp" alt="Toga Statue: a white marble figure in a red-bordered toga">
+<p class="cap">Toga Statue</p>
+</div>
+<div class="col" style="gap:0; align-items:center">
+<img loading="lazy" class="rise" style="--i:2; width:320px; height:480px; object-fit:contain" src="assets/images/caesar/4c07663d.webp" alt="Portrait: a man in a leather jacket and jeans in a T-pose">
+<p class="cap">Portrait</p>
+</div>
+</div>
+</div>
+
+</section>
+</div>
+<div class="frame" data-n="14"><section id="opening" style="padding:0;background:#0B0807">
+<video controls playsinline preload="none" poster="assets/images/caesar/57115c99.webp" src="assets/video/friends-romans-opening-silent.mp4" aria-label="The opening minute of Friends, Romans, Countrymen performed by the MetaHuman, without sound"></video>
+</section></div><p class="note">The opening minute, 70 seconds. Shown without sound: the working audio is a reference reading, to be replaced by my own recording.</p>
+<div class="frame" data-n="15"><section id="statement" class="red">
+<div class="grow"></div>
+<p class="eyebrow">The thesis</p>
+<p class="quote rise" style="width:1560px">The stage became software; the performance stayed human.</p>
+<div class="rule" style="background:#F0D9A8"></div>
+<p class="lede rise" style="--i:2; width:1300px; color:#F7EFE4">Every frame on that screen began with a person speaking.</p>
+<div class="grow"></div>
+
+</section>
+</div>
+<div class="frame" data-n="16"><section id="matters" class="light">
+<p class="eyebrow">Why it matters</p>
+<h2>What this opens up for live theater</h2>
+<div class="grow"></div>
+<div class="cards">
+<div class="card rise" style="--i:0">
+<h3>Any room can be Rome</h3>
+<p class="cbody">A black box, a classroom or a basement stage can hold a world that would cost a fortune to build.</p>
+</div>
+<div class="card rise" style="--i:1">
+<h3>Live stays live</h3>
+<p class="cbody">Nothing is prerecorded in the show. The actor still risks the moment, and the audience still shares it.</p>
+</div>
+<div class="card rise" style="--i:2">
+<h3>One technician, a full production</h3>
+<p class="cbody">Cameras, scenes, sound and visual cues run from one panel, called like any other show.</p>
+</div>
+</div>
+<div class="grow"></div>
+<p class="small">Part II follows: the full technical record, for anyone who wants the details.</p>
+
+</section>
+</div>
+<div class="frame" data-n="17"><section id="metawrap" class="light">
+<p class="eyebrow">Future application · Scan to MetaHuman</p>
+<h2>Any scan or AI model, a working performer</h2>
+<div class="split" style="grid-template-columns:600px 1000px; align-items:start">
+<div class="col" style="gap:22px">
+<p class="body" style="font-size:28px">MetaWrap is a Blender add-on that wraps AI models, scans and sculpts onto MetaHuman topology, transfers their skin textures, and sends them to Unreal in one click, where MetaHuman supplies the rig.</p>
+<p class="body" style="font-size:28px">Our Meshy performers and the Sepia Gaze scan are exactly those inputs. Wrapped this way, they would inherit this show’s live face tracking and audio-driven takes as they are.</p>
+<p class="small">Founder Edition $158 one-time · Windows, NVIDIA RTX 8 GB · Unreal 5.6 to 5.9 · independent of Epic Games</p>
+</div>
+<div class="row" style="gap:20px">
+<div class="col" style="gap:0; align-items:center"><img loading="lazy" class="rise" style="--i:0; width:235px; height:300px; object-fit:contain" src="assets/images/caesar/0aa8711f.webp" alt="Golden Caesar, a gilded Meshy AI figure"><p class="cap">Golden Caesar</p></div>
+<div class="col" style="gap:0; align-items:center"><img loading="lazy" class="rise" style="--i:1; width:235px; height:300px; object-fit:contain" src="assets/images/caesar/fdade629.webp" alt="Toga Statue, a marble Meshy AI figure"><p class="cap">Toga Statue</p></div>
+<div class="col" style="gap:0; align-items:center"><img loading="lazy" class="rise" style="--i:2; width:235px; height:300px; object-fit:contain" src="assets/images/caesar/4c07663d.webp" alt="Portrait, a Meshy AI figure in a T-pose"><p class="cap">Portrait</p></div>
+<div class="col" style="gap:0; align-items:center"><img loading="lazy" class="shot rise" style="--i:3; width:235px; height:300px" src="assets/images/caesar/07ca5abb.webp" alt="Wireframe views of the Sepia Gaze scanned bust"><p class="cap">Sepia Gaze scan</p></div>
+</div>
+</div>
+<div class="row" style="gap:16px; align-items:center">
+<p class="chip">Scan or AI model</p>
+<x-connector head="end" style="width:48px; height:0px; color:#9E2420; border-width:3px"></x-connector>
+<p class="chip">MetaWrap in Blender</p>
+<x-connector head="end" style="width:48px; height:0px; color:#9E2420; border-width:3px"></x-connector>
+<p class="chip">MetaHuman in Unreal</p>
+<x-connector head="end" style="width:48px; height:0px; color:#9E2420; border-width:3px"></x-connector>
+<p class="chip">Live face · audio takes · show control</p>
+</div>
+
+</section>
+</div>
+<div class="frame" data-n="18"><section id="gsplat4d" class="deep">
+<p class="eyebrow">Future application · 4D Gaussian splatting</p>
+<h2>Volumetric video of the actor himself</h2>
+<div class="split" style="grid-template-columns:580px 1020px; align-items:start">
+<div class="col" style="gap:24px">
+<p class="body" style="font-size:28px">Gaussian splatting rebuilds a subject from photos as millions of soft, coloured blobs. 4D adds time, so a real performance can be replayed from any angle.</p>
+<p class="body" style="font-size:28px">The audience could watch the actor himself, filmed by a ring of cameras, standing inside the Senate: the next step for the Virtual Twin research into photogrammetry and splatting.</p>
+<p class="small">Unreal plug-ins such as Volinga and SplatRenderer already play back 4D splat sequences. The cost: a multi-camera rig, large files, and lighting fixed at capture.</p>
+</div>
+<div class="col" style="gap:18px">
+<div>
+<img loading="lazy" class="shot fade" style="width:1000px; height:264px; background:#E8DDCE" src="assets/images/caesar/109325d8.webp" alt="The Sepia Gaze bust rendered as a static Gaussian splat, seen from four angles">
+<p class="cap">Illustration: the Sepia Gaze scan as a static 3D Gaussian splat, seen from four angles. 4D would add movement over time.</p>
+</div>
+<div>
+<img loading="lazy" class="shot fade" style="width:1000px; height:255px; background:#E8DDCE" src="assets/images/caesar/38bac985.webp" alt="The same head built from 2,500, 15,000, 80,000 and 600,000 splats">
+<p class="cap">The same head from 2,500, 15,000, 80,000 and 600,000 splats.</p>
+</div>
+</div>
+</div>
+
+</section>
+</div>
+<h2 class="part" id="part-2">Part II: how it was built</h2>
+<div class="frame" data-n="19"><section id="part2" class="deep">
+<div class="grow"></div>
+<p class="eyebrow">Part II</p>
+<h2 class="big">How it was built</h2>
+<div class="rule"></div>
+<p class="lede" style="width:1300px">The full technical record: every system, what failed, and what it took to fix it.</p>
+<div class="grow"></div>
+
+</section>
+</div>
+<div class="frame" data-n="20"><section id="timeline" class="light">
+<p class="eyebrow">Timeline</p>
+<h2 style="margin-bottom:24px">Six weeks, October to December 2026</h2>
+<table class="dtable" style="font-size:26px">
+<tr class="head"><th style="width:18%">When</th><th>Milestone</th></tr>
+<tr><td>Late Oct</td><td>Procedural Roman Forum in Blender, with a Three.js web viewer</td></tr>
+<tr><td>Nov 5</td><td>Senate scene running in Unreal Engine 5.8</td></tr>
+<tr><td>Nov 5–6</td><td>MetaHuman performer built; first Live Link face tests</td></tr>
+<tr><td>Nov 10–11</td><td>Webcam body tracking with MediaPipe4U; legs stabilized</td></tr>
+<tr><td>Nov 12</td><td>First toga meshes; project packaged for the move to the school PC</td></tr>
+<tr><td>Nov 18</td><td>Face and body tracked together; standalone show at about 70 fps</td></tr>
+<tr><td>Nov 19</td><td>Show control: TouchDesigner to Unreal over OSC, five switchers</td></tr>
+<tr><td>Nov 21</td><td>Mesh to MetaHuman head; eagle robe as Chaos Cloth</td></tr>
+<tr><td>Nov 23</td><td>15 moving shots, camera shake and live lens control</td></tr>
+<tr><td>Dec 3</td><td>Three new performers rigged; audio-driven opening minute rendered</td></tr>
+</table>
+
+</section>
+</div>
+<div class="frame" data-n="21"><section id="forum">
+<p class="eyebrow">Where it started</p>
+<h2>A procedural Roman Forum</h2>
+<div class="split-r">
+<div class="col" style="gap:24px">
+<div class="row" style="gap:24px">
+<img loading="lazy" class="pic" src="assets/images/caesar/01260f2c.webp" alt="Elevated Cycles render of the procedural Forum buildings" style="width:468px; height:264px">
+<img loading="lazy" class="pic" src="assets/images/caesar/7f3e88ae.webp" alt="Overlook render of the Forum from the Capitoline slope" style="width:468px; height:264px">
+</div>
+<img loading="lazy" class="shot" src="assets/images/caesar/fec61ea3.webp" alt="Sheet of 3D-printable STL models: temples, a column, a round shrine and a statue base" style="width:960px; height:336px">
+</div>
+<div class="col">
+<p class="body">The first build generated the Forum under Domitian, about AD 92, entirely from Python: Cycles renders, a dry and rain weather rig, 3D-printable STLs and a Three.js web viewer.</p>
+<p class="body">It could not reach photorealism, and the real goal came into focus: <b>an actor inhabiting a space</b>, not a city built by script.</p>
+</div>
+</div>
+
+</section>
+</div>
+<div class="frame" data-n="22"><section id="senate" class="deep">
+<p class="eyebrow">Technical Report 01 · Nov 5</p>
+<h2>Building the Senate in Unreal</h2>
+<div class="statrow">
+<div class="stat"><p class="num">216</p><p class="lbl">architectural meshes kept from the showcase map</p></div>
+<div class="stat"><p class="num">1,446</p><p class="lbl">props, plants and effects removed to fit 16 GB</p></div>
+<div class="stat"><p class="num">11</p><p class="lbl">unsaved edits lost to one rebuild, which set the rule: save first, edit in place</p></div>
+</div>
+<div class="grow"></div>
+<ul class="bullets">
+<li>The pack’s showcase map would not load well on 16 GB; scripts copied its layout to a blockout, then built the culmination map from it.</li>
+<li>The first script crashed with “World Memory Leaks” because it held world references across map loads; fixed.</li>
+<li>The pack’s “Senate” blueprint is a two-storey house, so the four-column temple took the role. The original HDRI lighting was kept over a custom sunset.</li>
+</ul>
+
+</section>
+</div>
+<div class="frame" data-n="23"><section id="face">
+<p class="eyebrow">Face capture</p>
+<h2>Three routes to the face</h2>
+<div class="cards">
+<div class="card" style="padding:28px 32px"><h3>Phone: unsupported</h3><p class="cbody">Live Link Face for Android needs a Snapdragon 8 Gen 1 or newer; the Pixel 9 Pro XL is not on the list.</p></div>
+<div class="card" style="padding:28px 32px"><h3>Webcam via MediaPipe: failed</h3><p class="cbody">No curves reached the face, a flood of subject errors, and a duplicate solver. Removed.</p></div>
+<div class="card" style="padding:28px 32px; border-top-color:#C9A45C"><h3>MX Brio via Live Link Hub: works</h3><p class="cbody">MetaHuman (Video) source, 1920×1080 at 60 fps, subject Performer_MH.</p></div>
+</div>
+<div class="grow"></div>
+<div class="row" style="align-items:flex-end">
+<img loading="lazy" class="shot" src="assets/images/caesar/4ce2922a.webp" alt="Live Link Hub with the MX Brio video source connected to the Performer_MH subject" style="width:480px; height:300px">
+<p class="cap" style="width:600px">Live Link Hub driving Performer_MH from the MX Brio. Rule since November 18: open one Hub, never two.</p>
+</div>
+
+</section>
+</div>
+<div class="frame" data-n="24"><section id="body" class="light">
+<p class="eyebrow">Technical Report 02 · Nov 10–11</p>
+<h2>Body tracking: two attempts</h2>
+<table class="dtable" style="font-size:26px">
+<tr class="head"><th style="width:22%">Route</th><th style="width:39%">What happened</th><th style="width:39%">Outcome</th></tr>
+<tr><td>XR Animator into VRM4U</td><td>Webcam pose sent as VMC over UDP; a port mismatch was fixed on 39539 and 961 packets arrived in 4 seconds.</td><td>Dropped: a second heavy program, and the editor and Play receivers fought over the port.</td></tr>
+<tr><td>MediaPipe4U, in the engine</td><td>Arms and torso followed the webcam; the legs flailed and the fingers were missing.</td><td>Kept: forced LOD 0 so the finger bones exist, upper-body solver, location solving off. Legs stay planted.</td></tr>
+</table>
+<div class="grow"></div>
+<p class="body" style="width:1500px">The body animation blueprint, <b>ABP_Performer_WebcamBody</b>, still drives the performer today; the face is layered on top of it.</p>
+
+</section>
+</div>
+<div class="frame" data-n="25"><section id="faults">
+<p class="eyebrow">Integration Test 05 · Nov 18</p>
+<h2>Face and body at once: three faults</h2>
+<table class="dtable" style="font-size:26px">
+<tr class="head"><th style="width:24%">Symptom</th><th style="width:42%">Cause</th><th style="width:34%">Fix</th></tr>
+<tr><td>Face frozen</td><td>A closed Live Link Hub left a stale subject that held priority over the live one.</td><td>Enable the live subject; run one Hub only.</td></tr>
+<tr><td>No face in webcam-body mode</td><td>The face reads its curves from the body, and the MediaPipe body blueprint never read Live Link.</td><td>A Live Link Pose node at the end of the body blueprint.</td></tr>
+<tr><td>Face frozen in the standalone show</td><td>A standalone game does not turn on the UDP messaging that Live Link Hub needs.</td><td>Launch with <i>-messaging</i>, built into Launch_Show.bat.</td></tr>
+</table>
+<div class="grow"></div>
+<p class="body" style="width:1500px">Each fault was isolated with small read-only probe scripts before any asset was changed.</p>
+
+</section>
+</div>
+<div class="frame" data-n="26"><section id="optimize" class="deep">
+<p class="eyebrow">Technical Report 06 · Performance</p>
+<h2>From 24 to 70 frames per second</h2>
+<div class="statrow" style="gap:48px">
+<div class="stat"><p class="num" style="font-size:96px">1,024 MB</p><p class="lbl">held by one uncompressed sky texture; compressed to under 100 MB</p></div>
+<div class="stat"><p class="num" style="font-size:96px">−1.9 GB</p><p class="lbl">less GPU memory in the editor: 7,286 MB down to 5,412 MB</p></div>
+<div class="stat"><p class="num" style="font-size:96px">3.6 GB</p><p class="lbl">used of a 5.8 GB budget in the standalone show, at 13 to 15 ms a frame</p></div>
+</div>
+<div class="grow"></div>
+<ul class="bullets">
+<li>Six 8K textures, from the MetaHuman and the granite, capped at 4K.</li>
+<li>Fixed budgets for texture streaming, virtual shadow maps and temporal anti-aliasing history.</li>
+<li>The show moved from editor Simulate (about 24 fps) to a standalone game, which drops the editor’s own overhead. No visible loss in quality.</li>
+</ul>
+
+</section>
+</div>
+<div class="frame" data-n="27"><section id="showcontrol" class="light">
+<p class="eyebrow">Technical Report 07 · Nov 19</p>
+<h2>TouchDesigner calls the cues; Unreal answers</h2>
+<div class="grow"></div>
+<div class="row" style="align-items:center">
+<div class="card rise" style="--i:0; width:560px; box-sizing:border-box">
+<p class="eyebrow" style="margin-bottom:12px">Controller PC</p>
+<h3>TouchDesigner</h3>
+<ul class="bullets" style="font-size:26px; padding-left:30px">
+<li>Operator panel on one screen</li>
+<li>Plays the audio cues</li>
+<li>Drives the projector</li>
+<li>Cue list kept in CSV</li>
+</ul>
+</div>
+<div class="col rise" style="--i:1; width:480px; gap:16px; align-items:center">
+<p class="small" style="text-align:center">OSC commands · UDP 8000</p>
+<x-connector head="end" style="width:440px; height:0px; color:#9E2420; border-width:4px"></x-connector>
+<x-connector head="end" from="tr" style="width:440px; height:0px; color:#7A6A60; border-width:4px"></x-connector>
+<p class="small" style="text-align:center">acks, errors, heartbeat · UDP 9000</p>
+</div>
+<div class="card rise" style="--i:2; width:560px; box-sizing:border-box">
+<p class="eyebrow" style="margin-bottom:12px">Render PC</p>
+<h3>Unreal Engine 5.8</h3>
+<ul class="bullets" style="font-size:26px; padding-left:30px">
+<li>BP_ShowController: server, replies, heartbeat</li>
+<li>Environments streamed under Show_Persistent</li>
+<li>On-screen readout of every cue</li>
+</ul>
+</div>
+</div>
+<div class="grow"></div>
+<div class="row" style="gap:16px; align-items:center">
+<p class="body" style="margin-right:8px"><b>Five switchers:</b></p>
+<p class="chip">Camera</p>
+<p class="chip">Environment</p>
+<p class="chip">Performer</p>
+<p class="chip">Visual cues</p>
+<p class="chip">Audio</p>
+</div>
+
+</section>
+</div>
+<div class="frame" data-n="28"><section id="showproof">
+<p class="eyebrow">Show control, verified</p>
+<h2>Built, then tested with the editor closed</h2>
+<div class="row">
+<div>
+<img loading="lazy" class="shot" src="assets/images/caesar/2af72190.webp" alt="TouchDesigner network for the show control component" style="width:816px; height:510px">
+<p class="cap">TouchDesigner: /project1/showcontrol, logic in td_bridge.py.</p>
+</div>
+<div>
+<img loading="lazy" class="shot" src="assets/images/caesar/01c8a57f.webp" alt="Unreal Blueprint event graph of BP_ShowController" style="width:816px; height:510px">
+<p class="cap">Unreal: BP_ShowController, generated from Python through the editor graph API.</p>
+</div>
+</div>
+<div class="grow"></div>
+<div class="statrow" style="grid-template-columns:1fr 1fr 1fr">
+<p class="body"><span class="gold"><b>58 to 65 fps</b></span> in the standalone show</p>
+<p class="body"><span class="gold"><b>19 ms</b></span> round trip between programs</p>
+<p class="body"><span class="gold"><b>28</b></span> screenshots in the build record</p>
+</div>
+
+</section>
+</div>
+<div class="frame" data-n="29"><section id="camtech" class="deep">
+<p class="eyebrow">Build log · Nov 23</p>
+<h2>Moving shots, framed by rule</h2>
+<div class="row" style="gap:64px">
+<table class="dtable" style="font-size:24px; width:960px">
+<tr class="head"><th style="width:30%">Shot</th><th style="width:50%">Move</th><th style="width:20%">Lens</th></tr>
+<tr><td>Push in</td><td>Medium wide to medium close, 12 s</td><td>35 mm</td></tr>
+<tr><td>Dolly zoom in</td><td>Dolly in, zoom out; the head holds its size</td><td>85 to 23 mm</td></tr>
+<tr><td>Orbit</td><td>Full 360 with a slow rise and fall, 48 s</td><td>35 mm</td></tr>
+<tr><td>Crane up</td><td>Low hero angle rising to a high angle</td><td>28 mm</td></tr>
+<tr><td>Over the shoulder</td><td>Past his right shoulder to the plaza</td><td>32 mm</td></tr>
+<tr><td>Establishing</td><td>High on the temple, sweeping down to him</td><td>24 to 32 mm</td></tr>
+<tr><td>Steadicam</td><td>Slow walk across the front, 30 s</td><td>32 mm</td></tr>
+</table>
+<div class="col" style="width:640px; gap:24px">
+<p class="body"><b>Framing:</b> his eyes sit on the upper third for any lens. Frame height = distance × 13.365 ÷ focal length; eyes measured at 167.5 cm.</p>
+<p class="body"><b>Focus:</b> a focus puller rides his head bone; the panel can rack it by hand.</p>
+<p class="body"><b>Safety:</b> every path traced for floors, walls and line of sight. All 15 clear.</p>
+</div>
+</div>
+
+</section>
+</div>
+<div class="frame" data-n="30"><section id="cloth" class="light">
+<p class="eyebrow">Costume pipeline</p>
+<h2>From a static toga to simulated cloth</h2>
+<div class="split" style="grid-template-columns:720px 880px">
+<ol class="bullets">
+<li><b>Nov 12, first pass:</b> two static toga meshes generated by script and attached to the pelvis and spine bones. Cheap, but they clip on big moves.</li>
+<li><b>The eagle textile:</b> a Roman goldwork border designed in Blender.</li>
+<li><b>Fitted</b> to the MetaHuman and to the UE5 mannequin in Unreal.</li>
+<li><b>Chaos Cloth:</b> rebuilt on the mannequin with a Dataflow graph written entirely from Python. It hangs under gravity and moves with the body.</li>
+</ol>
+<div>
+<img loading="lazy" class="shot" src="assets/images/caesar/cd719c99.webp" alt="Three frames of the mannequin walking in the simulated eagle robe" style="width:880px; height:352px">
+<p class="cap">Chaos Cloth frames: the robe swings as the mannequin moves.</p>
+</div>
+</div>
+
+</section>
+</div>
+<div class="frame" data-n="31"><section id="meshhead" class="deep">
+<p class="eyebrow">Mesh to MetaHuman · Sepia Gaze</p>
+<h2>A scanned bust becomes a rigged face</h2>
+<div class="row" style="gap:64px">
+<div class="col" style="width:760px; gap:24px">
+<p class="body"><b class="gold">7.8 million → 300,000</b> triangles: the Meshy AI head and bust, reduced.</p>
+<p class="body">Hair, beard and glasses removed with a thin-shell detection pass; a smooth cranium rebuilt by screened Poisson reconstruction; cropped to the head.</p>
+<p class="body">Rejected four times with “failed face contour track.” The cause was the scene, not the beard: the floor hid the jaw and the dark texture gave the tracker little to read. Fixed, it conformed, rigged and assembled.</p>
+</div>
+<div class="col" style="width:840px; gap:24px">
+<img loading="lazy" class="shot" src="assets/images/caesar/07ca5abb.webp" alt="Wireframe views of the original Meshy bust with hair and glasses" style="width:840px; height:220px">
+<img loading="lazy" class="shot" src="assets/images/caesar/3585bb9d.webp" alt="The cleaned head after hair removal and Poisson reconstruction, front and side" style="width:840px; height:380px">
+</div>
+</div>
+
+</section>
+</div>
+<div class="frame" data-n="32"><section id="meshy">
+<p class="eyebrow">New performers · Dec 3</p>
+<h2>Rigging the Meshy models</h2>
+<div class="row" style="gap:64px">
+<div class="col" style="width:1000px; gap:24px">
+<ol class="bullets">
+<li>Decimated with pymeshlab, keeping the texture.</li>
+<li>MetaHuman skeleton fitted in Blender, arms posed to measured angles (13° Caesar, 14° Toga).</li>
+<li>Weights transferred from the MetaHuman body; mesh unposed into its A-pose.</li>
+<li>Imported onto the MetaHuman skeleton in Unreal.</li>
+</ol>
+<div class="card" style="padding:28px 32px">
+<h3>Status, honestly</h3>
+<p class="cbody">All three are rigged and connected to Live Link and MediaPipe, but tracking does not drive them yet. Live tracking is the January goal.</p>
+</div>
+</div>
+<div class="row" style="gap:0; width:600px">
+<img loading="lazy" src="assets/images/caesar/0aa8711f.webp" alt="Golden Caesar poster render" style="width:200px; height:400px; object-fit:contain">
+<img loading="lazy" src="assets/images/caesar/fdade629.webp" alt="Toga Statue poster render" style="width:200px; height:400px; object-fit:contain">
+<img loading="lazy" src="assets/images/caesar/4c07663d.webp" alt="Portrait poster render" style="width:200px; height:400px; object-fit:contain">
+</div>
+</div>
+
+</section>
+</div>
+<div class="frame" data-n="33"><section id="audioperf" class="deep">
+<p class="eyebrow">The opening minute · Dec 3</p>
+<h2>From an audio file to a lip-synced film</h2>
+<div class="row" style="gap:16px; align-items:center">
+<p class="chip">60 s WAV, 48 kHz</p>
+<x-connector head="end" style="width:40px; height:0px; color:#C9A45C; border-width:3px"></x-connector>
+<p class="chip">MetaHuman Performance: 1,800 frames solved in 20 s</p>
+<x-connector head="end" style="width:40px; height:0px; color:#C9A45C; border-width:3px"></x-connector>
+<p class="chip">260 facial curves</p>
+</div>
+<div class="row" style="gap:16px; align-items:center; margin-top:20px">
+<p class="chip">5 CineCameras, 12 cuts, 25 fps</p>
+<x-connector head="end" style="width:40px; height:0px; color:#C9A45C; border-width:3px"></x-connector>
+<p class="chip">1,500 frames captured</p>
+<x-connector head="end" style="width:40px; height:0px; color:#C9A45C; border-width:3px"></x-connector>
+<p class="chip">ffmpeg: title, performance, end card</p>
+</div>
+<div class="grow"></div>
+<div class="cards2">
+<div class="card">
+<h3>The bug: no mouth movement</h3>
+<p class="cbody">The face’s Live Link blueprint overrode the sequence. Fix: play the face animation directly in single-node mode; the RigLogic post-process still applies the curves.</p>
+</div>
+<div class="card">
+<h3>Limits to state plainly</h3>
+<p class="cbody">Only the face is animated; the body is not driven. Movie Render Queue was off, so the legacy capture was used. The audio is the Guardian’s, for reference only.</p>
+</div>
+</div>
+
+</section>
+</div>
+<div class="frame" data-n="34"><section id="lessons" class="light">
+<p class="eyebrow">What the failures taught</p>
+<h2>Six rules for live digital theater</h2>
+<div class="cards">
+<div class="card"><h3>Save first, edit in place</h3><p class="cbody">One rebuild erased 11 unsaved edits.</p></div>
+<div class="card"><h3>Probe before you change</h3><p class="cbody">Read-only scripts found every fault before an asset was touched.</p></div>
+<div class="card"><h3>One source of truth</h3><p class="cbody">One Live Link Hub, never two; a stale subject froze the face.</p></div>
+<div class="card"><h3>Present from the build</h3><p class="cbody">Standalone runs near 70 fps; the editor, about 24.</p></div>
+<div class="card"><h3>Match detail to the frame</h3><p class="cbody">Spend memory on the face in close-up, not on texture no one sees.</p></div>
+<div class="card"><h3>Say what failed</h3><p class="cbody">Every dead end is written down so it is never repeated.</p></div>
+</div>
+
+</section>
+</div>
+<div class="frame" data-n="35"><section id="next" class="deep">
+<p class="eyebrow">Toward January 2027</p>
+<h2>What comes next</h2>
+<div class="cards2" style="gap:32px 64px">
+<ul class="bullets">
+<li>Golden Caesar, the Toga Statue and the Portrait tracking live in the show</li>
+<li>A recording of my own monologue to replace the reference audio</li>
+<li>The body driven in recorded performances, not only the face</li>
+</ul>
+<ul class="bullets">
+<li>NDI video return from Unreal to TouchDesigner</li>
+<li>A full two-PC rehearsal: one PC renders, one controls</li>
+<li>A V2 map with a true-to-scale Curia Julia, Comitium and Rostra</li>
+</ul>
+</div>
+<div class="grow"></div>
+<p class="lede" style="width:1500px">The system works end to end; January is about the cast, the rehearsal and my own voice.</p>
+
+</section>
+</div>
+<div class="frame" data-n="36"><section id="credits" class="light">
+<p class="eyebrow">Credits and record</p>
+<h2>Tools, reports and thanks</h2>
+<div class="cards" style="gap:48px">
+<div class="col" style="gap:16px">
+<h3>Tools</h3>
+<p class="small">Unreal Engine 5.8 · MetaHuman Creator and MetaHuman Animator · Live Link Hub · MediaPipe4U · TouchDesigner · Blender · Meshy AI · ffmpeg</p>
+<h3 style="margin-top:16px">Environment</h3>
+<p class="small">Roman Forum and Senate pack by Leartes Studios</p>
+<h3 style="margin-top:16px">Reference audio</h3>
+<p class="small">Damian Lewis, “Friends, Romans, countrymen,” for The Guardian. Used for reference only.</p>
+</div>
+<div class="col" style="gap:16px">
+<h3>Technical reports</h3>
+<ul class="bullets" style="font-size:24px; padding-left:28px">
+<li>Report 01: The Senate scene</li>
+<li>Report 02: Body tracking</li>
+<li>Integration Test 05: Face and body capture</li>
+<li>Report 06: Performance optimization</li>
+<li>Report 07: Show control</li>
+<li>MetaHuman and Chaos Cloth report</li>
+</ul>
+</div>
+<div class="col" style="gap:16px">
+<h3>Faculty</h3>
+<p class="small">Prof. Hosni Auji, culmination professor</p>
+<p class="small">Prof. David Smith, mentor and panelist</p>
+<p class="small">Profs. Sean Landers, Ian Pokorny, Natalie Swan, Susan Brandt, Chloe Smolarski-Heims.</p>
+<h3 style="margin-top:16px">Program</h3>
+<p class="small">BTech, Emerging Media Technologies, New York City College of Technology, CUNY</p>
+</div>
+</div>
+
+</section>
+</div>
+<div class="frame" data-n="37"><section id="bbsthanks">
+<p class="eyebrow">With thanks</p>
+<h2>The Balanced Blended Space projects</h2>
+<div class="thanks-cols">
+<div>
+<h3>The framework</h3>
+<ul class="bullets">
+<li>BBS Theory and Syntax</li>
+<li>Blended Reality Performance System (BRPS)</li>
+<li>BRPS stretched-fabric and modular pole systems</li>
+<li>Collaborative AI research</li>
+</ul>
+</div>
+<div>
+<h3>Projects</h3>
+<ul class="bullets">
+<li>Blended Shadow Puppet Theatre: world building, humanities research and games</li>
+<li>Self-Aware Room, with Aquila, Xenoculture and the Semantic Engine</li>
+<li>Virtual Twin (this project)</li>
+<li>AVMI immersive audio</li>
+<li>SeaChange 360</li>
+<li>AI Image Generators Evaluation</li>
+<li>Personalized LLM</li>
+</ul>
+</div>
+<div>
+<h3>CHI UNESCO Meta-Project</h3>
+<ul class="bullets">
+<li>Agrigento Digital &amp; Performance Project (Italy)</li>
+<li>Gamelan &amp; Wayang Kulit Preservation (Indonesia)</li>
+<li>Modul University Vienna collaboration</li>
+<li>AAECA Cultural Diplomacy and Research Exchange</li>
+</ul>
+</div>
+</div>
+<div class="grow"></div>
+<p class="body" style="width:1600px">Thank you to Prof. David Smith and the Center for Holistic Integration, and to my collaborators Sunima, Isaiah and Presley Falkenberg.</p>
+
+</section>
+</div>
+<div class="frame" data-n="38"><section id="thanks">
+<img loading="lazy" class="cover-img fade" src="assets/images/caesar/d9b496d5.webp" alt="Close-up of the MetaHuman performer mid-speech">
+<div class="cover-fade"></div>
+<div class="cover-text">
+<p class="eyebrow">Friends, Romans, countrymen</p>
+<h2 class="big">Thank you</h2>
+<div class="rule"></div>
+<p class="lede">Questions are welcome.</p>
+<div class="rule"></div>
+<p class="byline">Gabriel A. Aguilar</p>
+<p class="small">Creative technologist and immersive director · Brooklyn, NYC</p>
+</div>
+
+</section>
+</div>
+</div></main>
+<script>
+var fs=document.querySelectorAll('.frame');function fit(){if(fs[0])document.documentElement.style.setProperty('--s',fs[0].clientWidth/1920);}
+addEventListener('resize',fit);fit();
+</script></body></html>

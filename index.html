@@ -909,7 +909,7 @@ var ALL_CLUSTERS = [
    - links (optional): [{ label, href }] shown in the popup
 ============================================================ */
 var ALL_PROJECTS = [
-  { title: "Transposition of the Stage: The Digitization of Live Theater", category: "Creative Technology",
+  { title: "Transposition of the Stage: The Digitization of Live Theater", category: "Creative Technology", page: "transposition.html",
     description: "Mark Antony's funeral oration from Julius Caesar, performed through a live digital double in a Roman Senate in Unreal Engine 5.8. BTech culmination, City Tech, 2026.",
     details: "What happens to theater when the stage becomes software? An actor performs Mark Antony's funeral oration in an ordinary room. Two webcams read the face and body, with no suit and no markers, and a MetaHuman on the steps of a Roman Senate follows in real time. The show build runs at about 70 frames per second on a laptop. I built the show control so a technician can call it like any other production: TouchDesigner plays the audio and sends cues to Unreal over OSC for cameras, environments, performers and visual effects, and Unreal confirms each one. There are seven set cameras, five that follow the performer and 15 moving shots. It began as a procedural Roman Forum I made with Python, Blender and Three.js. Part of the Balanced Blended Space framework at City Tech's Center for Holistic Integration. Senate environment: Roman Forum and Senate pack by Leartes Studios. Built with assistance from Claude (Anthropic).",
     links: [
@@ -1772,7 +1772,7 @@ function buildPortfolioPage() {
             '<p class="project-info-category">'    + projectData.category    + '</p>' +
             '<h3 class="project-info-title">'      + projectData.title       + '</h3>' +
             '<p class="project-info-description">' + projectData.description + '</p>' +
-            '<button class="project-view-button">VIEW IMAGES</button>' +
+            '<button class="project-view-button">' + (projectData.page ? 'VIEW PROJECT' : 'VIEW IMAGES') + '</button>' +
           '</div>' +
         '</div>';
 
@@ -1782,14 +1782,14 @@ function buildPortfolioPage() {
          works from the keyboard (Tab to it, press Enter or Space). */
       tile.setAttribute('tabindex', '0');
       tile.setAttribute('role', 'button');
-      tile.setAttribute('aria-label', 'View images for ' + projectData.title);
+      tile.setAttribute('aria-label', (projectData.page ? 'Open the project page for ' : 'View images for ') + projectData.title);
       tile.addEventListener('click', function() {
-        openLightbox(projectData);
+        openProject(projectData);
       });
       tile.addEventListener('keydown', function(event) {
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault();
-          openLightbox(projectData);
+          openProject(projectData);
         }
       });
 
@@ -1810,6 +1810,12 @@ function buildPortfolioPage() {
    TO CUSTOMIZE: Replace makePlaceholderSVG() calls with real
    <img src="..."> tags pointing to your actual image files.
 ============================================================ */
+/* Projects with a `page` open that page; the rest open the popup. */
+function openProject(projectData) {
+  if (projectData.page) { window.location.href = projectData.page; return; }
+  openLightbox(projectData);
+}
+
 function openLightbox(projectData) {
   document.getElementById('lightbox-category').textContent    = projectData.category;
   document.getElementById('lightbox-title').textContent       = projectData.title;
@@ -1909,6 +1915,9 @@ setTimeout(function() {
 /* Pre-build the Work page so it's ready instantly when clicked */
 buildWorkPage();
 
+
+/* Lets other pages link straight to the Portfolio tab */
+if (location.hash === '#portfolio') showPage('portfolio');
 </script>
 </body>
 </html>
