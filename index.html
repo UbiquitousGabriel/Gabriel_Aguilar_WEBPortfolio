@@ -909,6 +909,25 @@ var ALL_CLUSTERS = [
    - links (optional): [{ label, href }] shown in the popup
 ============================================================ */
 var ALL_PROJECTS = [
+  { title: "Transposition of the Stage: The Digitization of Live Theater", category: "Creative Technology",
+    description: "Mark Antony's funeral oration from Julius Caesar, performed through a live digital double in a Roman Senate in Unreal Engine 5.8. BTech culmination, City Tech, 2026.",
+    details: "What happens to theater when the stage becomes software? An actor performs Mark Antony's funeral oration in an ordinary room. Two webcams read the face and body, with no suit and no markers, and a MetaHuman on the steps of a Roman Senate follows in real time. The show build runs at about 70 frames per second on a laptop. I built the show control so a technician can call it like any other production: TouchDesigner plays the audio and sends cues to Unreal over OSC for cameras, environments, performers and visual effects, and Unreal confirms each one. There are seven set cameras, five that follow the performer and 15 moving shots. It began as a procedural Roman Forum I made with Python, Blender and Three.js. Part of the Balanced Blended Space framework at City Tech's Center for Holistic Integration. Senate environment: Roman Forum and Senate pack by Leartes Studios. Built with assistance from Claude (Anthropic).",
+    links: [
+      { label: "Report: Face and body capture", href: "assets/pdfs/GAA_IntegrationTest05_FaceBodyCapture.pdf" },
+      { label: "Report: Performance optimization", href: "assets/pdfs/GAA_TechnicalReport06_PerformanceOptimization.pdf" },
+      { label: "Report: Show control", href: "assets/pdfs/GAA_TechnicalReport07_ShowControl.pdf" },
+    ],
+    media: [
+      { src: "assets/images/work/caesar-live.jpg", wide: true, caption: "Live tracking test: the double follows the actor's arms and face." },
+      { src: "assets/images/work/caesar-closeup.jpg",      caption: "Close-up on the MetaHuman performer." },
+      { src: "assets/images/work/caesar-medium.jpg",       caption: "On the Senate steps." },
+      { src: "assets/images/work/caesar-profile.jpg",      caption: "One of five cameras that follow the performer." },
+      { src: "assets/images/work/caesar-title.jpg",        caption: "The title card, called as a visual cue." },
+      { src: "assets/images/work/caesar-touchdesigner.jpg", caption: "The show control network in TouchDesigner." },
+      { src: "assets/images/work/caesar-robe.jpg",         caption: "Costume study: an eagle goldwork robe in real-time cloth." },
+      { src: "assets/images/work/caesar-forum-viewer.jpg", caption: "Where it started: the procedural Forum in a Three.js viewer." },
+    ] },
+
   { title: "The Self-Aware Room", category: "Creative Technology",
     description: "A projection-mapped room that responds to the people inside it. CHI Research Fellowship, City Tech, 2026.",
     details: "A projection-mapped room that responds to the people inside it, built for the CHI Research Fellowship at City Tech and supervised by Dr. David B. Smith. Body tracking in Python and OpenCV (Presley Falkenberg) and a Semantic Engine that chooses assets (Sunima) feed my TouchDesigner network over OSC; I map the output onto the room with KantanMapper. Isaiah handles integration testing.",
