@@ -955,6 +955,7 @@ var ALL_PROJECTS = [
     details: "A projection-mapped room that responds to the people inside it, built for the CHI Research Fellowship at City Tech and supervised by Dr. David B. Smith. Body tracking in Python and OpenCV (Presley Falkenberg) and a Semantic Engine that chooses assets (Sunima) feed my TouchDesigner network over OSC; I map the output onto the room with KantanMapper, across as many as three projectors. I also closed the loop with QLab: one GO sends the command, TouchDesigner changes the clip, and the picture and a confirmation come back over the same network cable. Isaiah handles integration testing.",
     links: [ { label: "Project repository", href: "https://github.com/CHI-CityTech/Self-Aware-Room" } ],
     media: [
+      { embed: "https://www.youtube-nocookie.com/embed/2WvzJH41JPE", aspect: "16 / 9", caption: "Self-Aware Room: the music video." },
       { src: "assets/images/work/sar-moth.jpg",  caption: "My TouchDesigner network for the room." },
       { src: "assets/images/work/sar-river.jpg", caption: "A generative scene, ready to map." },
       { src: "assets/images/work/sar-displace.jpg", wide: true, caption: "A displacement study: two shapes tearing into each other." },
@@ -1948,9 +1949,10 @@ function openLightbox(projectData) {
       el = document.createElement('iframe');
       el.src = item.embed;
       el.className = 'lightbox-embed';
-      el.style.height = (item.height || 175) + 'px';
+      if (item.aspect) { el.style.aspectRatio = item.aspect; el.style.height = 'auto'; }
+      else el.style.height = (item.height || 175) + 'px';
       el.setAttribute('allow', 'autoplay *; encrypted-media *; fullscreen *; clipboard-write');
-      el.setAttribute('sandbox', 'allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation');
+      el.setAttribute('sandbox', 'allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation');
       el.setAttribute('title', item.caption || projectData.title);
       el.loading = 'lazy';
     } else if (item.video) {
