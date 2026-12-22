@@ -910,7 +910,7 @@ var ALL_CLUSTERS = [
    - details: the longer paragraph shown in the popup
    - media: images ({ src, caption }), video ({ video, poster }) or an
      embedded player ({ embed, height });
-     the first one is the tile thumbnail. Files live in
+     the first one is the tile thumbnail unless `thumb` names another. Files live in
      assets/images/work/ and assets/video/.
    - links (optional): [{ label, href }] shown in the popup
 ============================================================ */
@@ -934,12 +934,72 @@ var ALL_PROJECTS = [
       { src: "assets/images/work/caesar-forum-viewer.jpg", caption: "Where it started: the procedural Forum in a Three.js viewer." },
     ] },
 
+  { title: "Where the Actor Stands", category: "Theater",
+    description: "Ten virtual rehearsal worlds and two theatrical sets, RENT and Hamlet, built to find out how much room a line needs. Independent study, City Tech, 2026.",
+    details: "I built ten worlds in Blender around a floor small enough to cross in a few steps. Then I took two sets, RENT and Hamlet, and looked at them from seats the original drawings couldn't show me. I kept the floor marks visible, took a camera around each set and compared the view with the plan. The walk to the throne in Hamlet came down to twenty steps; I took those steps out of the castle and turned them into a printable 1:50 scale model. Supervised by Dr. David B. Smith.",
+    links: [ { label: "Open the full study", href: "https://ubiquitousgabriel.github.io/Gabriel_Aguilar_IS9010_Spatial_Design/" } ],
+    media: [
+      { video: "assets/video/where-the-actor-stands.mp4", poster: "assets/images/work/actor-hamlet.jpg", caption: "The reel, from the street to the throne. 1 min 20 sec." },
+      { src: "assets/images/work/actor-rent.jpg",  caption: "RENT: the loft, the fire escapes and the street share one view." },
+      { src: "assets/images/work/actor-plan.jpg",  caption: "Hamlet: ground plan with the camera's path to the throne." },
+      { src: "assets/images/work/actor-venue.jpg", caption: "The room after the beat." },
+      { src: "assets/images/work/actor-tide.jpg",  caption: "The court of the drowned." },
+      { src: "assets/images/work/actor-wood.jpg",  caption: "A Midsummer Night's Dream." },
+      { src: "assets/images/work/actor-toys.jpg",  caption: "Small enough to hide." },
+    ] },
+
   { title: "The Self-Aware Room", category: "Creative Technology",
     description: "A projection-mapped room that responds to the people inside it. CHI Research Fellowship, City Tech, 2026.",
-    details: "A projection-mapped room that responds to the people inside it, built for the CHI Research Fellowship at City Tech and supervised by Dr. David B. Smith. Body tracking in Python and OpenCV (Presley Falkenberg) and a Semantic Engine that chooses assets (Sunima) feed my TouchDesigner network over OSC; I map the output onto the room with KantanMapper. Isaiah handles integration testing.",
+    details: "A projection-mapped room that responds to the people inside it, built for the CHI Research Fellowship at City Tech and supervised by Dr. David B. Smith. Body tracking in Python and OpenCV (Presley Falkenberg) and a Semantic Engine that chooses assets (Sunima) feed my TouchDesigner network over OSC; I map the output onto the room with KantanMapper, across as many as three projectors. I also closed the loop with QLab: one GO sends the command, TouchDesigner changes the clip, and the picture and a confirmation come back over the same network cable. Isaiah handles integration testing.",
+    links: [ { label: "Project repository", href: "https://github.com/CHI-CityTech/Self-Aware-Room" } ],
     media: [
       { src: "assets/images/work/sar-moth.jpg",  caption: "My TouchDesigner network for the room." },
       { src: "assets/images/work/sar-river.jpg", caption: "A generative scene, ready to map." },
+      { src: "assets/images/work/sar-displace.jpg", wide: true, caption: "A displacement study: two shapes tearing into each other." },
+    ] },
+
+  { title: "Aquila", category: "Creative Technology",
+    description: "One desktop application for the whole creative process: captions, sketching, notes, show control, body tracking and projection mapping, all talking to each other. In development, 2026.",
+    details: "Every department in a theater works in a different program, from a different company, with a different idea of who owns the work. Aquila is the tool that works the way the art does. Six tools run today: Caption, Sketch, Notes, ControlHub, MediaPipe and Map. They speak the same language, so one cue can move the captions, the projections and another program at the same time over OSC, MIDI, DMX or timecode. Speech recognition runs on the computer itself; after setup it works with the network cable unplugged. It grew out of EasyCaption and my show control work on the Self-Aware Room, and it's a working version 0.1.",
+    media: [
+      { video: "assets/video/aquila-demo.mp4", poster: "assets/images/work/aquila-map.jpg", caption: "Caption, Sketch, ControlHub and Map, recorded in the app. 33 sec." },
+      { src: "assets/images/work/aquila-controlhub.jpg", caption: "ControlHub routes any signal to any tool, with a live monitor." },
+      { src: "assets/images/work/aquila-sketch.jpg",     caption: "Sketch: drafting to scale, with dimensions." },
+      { src: "assets/images/work/aquila-caption.jpg",    caption: "Caption: a script becomes cues." },
+      { src: "assets/images/work/aquila-home.jpg",       caption: "Home: the tools, the displays and the network." },
+    ] },
+
+  { title: "Agora", category: "Creative Technology", thumb: "assets/images/work/agora-question.jpg",
+    description: "An interactive classroom run like a show: the laptop is the stage, the phone is in the action, and the instructor calls the cues. Working prototype, 2026.",
+    details: "A lecture has a run of show, so I gave it one. The instructor works from a director's console; when the lecture reaches a cue it holds, the instructor presses GO, and the question lands on every student's phone. Students can answer, ask anonymously, or say \"I need clarification\" without raising a hand, and the class pulse stays hidden until at least three people have sent something. It also has a projector view for the room, a lecture studio for building the timeline, and a study workspace for afterward. Class playback, cues, quizzes and phones all work in the prototype; live video is next.",
+    media: [
+      { video: "assets/video/agora-class.mp4", poster: "assets/images/work/agora-class.jpg", caption: "The console and a student's phone, side by side, with sample students. 30 sec." },
+      { src: "assets/images/work/agora-console.jpg",   caption: "The lecture holds at its cue until the instructor presses GO." },
+      { src: "assets/images/work/agora-question.jpg",  caption: "An anonymous question, put in the spotlight." },
+      { src: "assets/images/work/agora-phone.jpg",     caption: "The question and the results, on the phone." },
+      { src: "assets/images/work/agora-projector.jpg", caption: "The projector view, for people in the room." },
+    ] },
+
+  { title: "Xenoculture", category: "Creative Technology", thumb: "assets/images/work/xeno-seed2.jpg",
+    description: "A simulation of beings with no bodies, names or human drives, built to see whether anything like culture appears when nobody rewards it. City Tech, 2026.",
+    details: "The Self-Aware Room has to make sense of signals nobody defined for it. Xenoculture strips that problem down: simple processes live in 64 cells, share an 8-symbol alphabet, and make, copy and forget 12-symbol patterns. Culture is measured, never rewarded. I ran two worlds for 100,000 steps each. One became open and quiet, and its art collapsed into a single repeated symbol; the other became closed and expressive, with five times the drive to make art. Then I gave the second world bodies. After 150 generations their art had become the way they walked: with it they crossed a median of 1.09 meters, and with it switched off, 0.19. Nobody reached the end. Made for the Center for Holistic Integration.",
+    media: [
+      { video: "assets/video/xenoculture-two-worlds.mp4", poster: "assets/images/work/xeno-worlds.jpg", caption: "Two worlds after 100,000 steps. Every rosette is one being, drawn from its own data." },
+      { video: "assets/video/xenoculture-bodies.mp4", poster: "assets/images/work/xeno-bodies.jpg", caption: "The second world with bodies, at the start and 150 generations later." },
+      { src: "assets/images/work/xeno-seed2.jpg",  caption: "Seed 2, the quiet world." },
+      { src: "assets/images/work/xeno-charts.jpg", caption: "What changed, against a control with no history." },
+    ] },
+
+  { title: "The Insomnia Channel", category: "Film",
+    description: "An asset production pipeline for a channel in development: a cut-paper theater after dark, with one light, one figure and a set that remembers wrong. 2026.",
+    details: "This is the machinery behind a channel I'm developing. Scenes are built from code as layered Krita files, rendered, reviewed and sent back. The first round taught the rule that everything follows: each scene declares one light, and every shadow is projected from it. The narrator is a puppet of 15 parts, cut from my own profile; the glasses are the one place light passes through. The only color allowed is an ember, on a light that exists in the scene. AI agents do the building and a separate agent reviews what they make; I set the direction, the rules and the look.",
+    media: [
+      { video: "assets/video/somnus-lit-stage.mp4", poster: "assets/images/work/somnus-stage.jpg", caption: "The Lit Stage of Memory: a narrative test, with sound. 18 sec." },
+      { src: "assets/images/work/somnus-moth.jpg",   caption: "Smoke takes the shape of the thing drawn to what burns it." },
+      { src: "assets/images/work/somnus-light.jpg",  caption: "Light study: one source, through blinds." },
+      { src: "assets/images/work/somnus-puppet.jpg", wide: true, caption: "The narrator, before and after review." },
+      { src: "assets/images/work/somnus-review.jpg", wide: true, caption: "The doorway, before and after the one-light rule." },
+      { video: "assets/video/somnus-wordmark.mp4", poster: "assets/images/work/somnus-wordmark.jpg", caption: "INSOMNIA becomes SOMNUS: a wordmark study." },
     ] },
 
   { title: "EasyCaption", category: "Creative Technology",
@@ -949,6 +1009,26 @@ var ALL_PROJECTS = [
       { src: "assets/images/work/easycaption-program.jpg", caption: "The operator's view." },
       { src: "assets/images/work/easycaption-display.jpg", caption: "What the audience sees." },
       { src: "assets/images/work/easycaption-landing.jpg", caption: "The start screen." },
+    ] },
+
+  { title: "HereToHelp", category: "Creative Technology",
+    description: "An app for asking a neighbor for a hand, and for finding someone nearby who needs one. MTEC 3200, 2026.",
+    details: "I interviewed nine people about asking for help, and six of them said that asking was hard or held them back. HereToHelp makes the asking small: post what you need, pick a time, and it shows on a map near your block, never at your exact address. Someone nearby can offer, chat first and bring a buddy. I took it from interviews to storyboard, wireframes, brand and a working app.",
+    links: [ { label: "Open the app", href: "https://heretohelp.vercel.app" } ],
+    media: [
+      { src: "assets/images/work/heretohelp-brand.jpg", wide: true, caption: "The brand, and Buddy." },
+      { src: "assets/images/work/heretohelp-storyboard.jpg", caption: "The storyboard." },
+      { src: "assets/images/work/heretohelp-home.jpg", caption: "The first screen, on a phone." },
+    ] },
+
+  { title: "Chalice Reader", category: "Creative Technology",
+    description: "A calm, distraction-free library of 1,251 Unitarian Universalist readings, made for practicing between Sundays. MTEC 3200, 2026.",
+    details: "A reader for the Unitarian Universalist Association's WorshipWeb readings, with search, topics, adjustable type, a highlighter, notes, and a toolbar that gets out of the way. I built it from seven interviews. The Word Atlas counts every word in the library to show what the readings keep coming back to. A student project, not affiliated with the UUA; the readings belong to their authors.",
+    links: [ { label: "Open the reader", href: "https://mtec-3200-project1-gaa.vercel.app" } ],
+    media: [
+      { src: "assets/images/work/chalice-library.jpg", caption: "The library." },
+      { src: "assets/images/work/chalice-topics.jpg",  caption: "Browsing by topic." },
+      { src: "assets/images/work/chalice-atlas.jpg",   caption: "The Word Atlas." },
     ] },
 
   { title: "Peephole and Rainman", category: "Creative Technology",
@@ -1742,6 +1822,7 @@ function makePlaceholderSVG() {
 
 /* First image of a project, or the X placeholder if it has none */
 function makeThumbnail(projectData) {
+  if (projectData.thumb) return '<img src="' + projectData.thumb + '" alt="" loading="lazy" />';
   var media = projectData.media || [];
   for (var m = 0; m < media.length; m++) {
     var still = media[m].src || media[m].poster;
