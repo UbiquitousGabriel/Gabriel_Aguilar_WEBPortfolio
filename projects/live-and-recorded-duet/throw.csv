@@ -1,0 +1,2 @@
+﻿ID,location,target,orientation,body,lens,lens X ft,lens Y ft,lens Z ft,target X ft,target Y ft,target Z ft,active width ft,active height or depth ft,full width ft,full height or depth ft,full long ft,diagonal in,axial ft,slant ft,throw ratio,nominal TR,min ft,max ft,min +5% ft,max -5% ft,magnitude shift %,active px,near coefficient,near subtract m,far coefficient,far subtract m
+P1,Rear platform,Grey scrim,rear portrait,PT-RZ120L,ET-DLE105,0,23,7,0,6,7,9,14,9.375,15,15,212.3,17,17.0,1.1333,0.978–1.32,14.94,20.11,15.69,19.1,0.0,1152 × 1792,0.8543,0.0511,1.1457,0.0472

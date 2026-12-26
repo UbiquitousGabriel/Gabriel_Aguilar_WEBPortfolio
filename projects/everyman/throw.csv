@@ -1,0 +1,7 @@
+﻿ID,location,target,orientation,body,lens,lens X ft,lens Y ft,lens Z ft,target X ft,target Y ft,target Z ft,active width ft,active height or depth ft,full width ft,full height or depth ft,full long ft,diagonal in,axial ft,slant ft,throw ratio,nominal TR,min ft,max ft,min +5% ft,max -5% ft,magnitude shift %,active px,near coefficient,near subtract m,far coefficient,far subtract m
+P1,Overhead row,Pool 1,down,PT-VMZ51,Integral,-9,6,14.5,-9,6,0,4,4,10,6.25,10,141.5,14.5,14.5,1.45,1.09–1.77,10.95,17.71,11.5,16.82,0,768 × 768,0.9371,0.0294,1.5103,0.0319
+P2,Overhead row,Pool 2,down,PT-VMZ51,Integral,-4.5,6,14.5,-4.5,6,0,4,4,10,6.25,10,141.5,14.5,14.5,1.45,1.09–1.77,10.95,17.71,11.5,16.82,0,768 × 768,0.9371,0.0294,1.5103,0.0319
+P3,Overhead row,Pool 3,down,PT-VMZ51,Integral,0,6,14.5,0,6,0,4,4,10,6.25,10,141.5,14.5,14.5,1.45,1.09–1.77,10.95,17.71,11.5,16.82,0,768 × 768,0.9371,0.0294,1.5103,0.0319
+P4,Overhead row,Pool 4,down,PT-VMZ51,Integral,4.5,6,14.5,4.5,6,0,4,4,10,6.25,10,141.5,14.5,14.5,1.45,1.09–1.77,10.95,17.71,11.5,16.82,0,768 × 768,0.9371,0.0294,1.5103,0.0319
+P5,Overhead row,Pool 5,down,PT-VMZ51,Integral,9,6,14.5,9,6,0,4,4,10,6.25,10,141.5,14.5,14.5,1.45,1.09–1.77,10.95,17.71,11.5,16.82,0,768 × 768,0.9371,0.0294,1.5103,0.0319
+P6,House beam,Five mesh strips,front,PT-RZ120L,ET-DLE150,0,-25,11,0,10,6,22,5,23,14.375,23,325.5,35,35.355,1.5217,1.3–1.89,30.36,43.89,31.88,41.7,34.78,1837 × 417,1.1259,0.054,1.6243,0.0498

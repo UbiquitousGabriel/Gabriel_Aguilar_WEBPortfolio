@@ -1,0 +1,6 @@
+﻿ID,location,target,orientation,body,lens,lens X ft,lens Y ft,lens Z ft,target X ft,target Y ft,target Z ft,active width ft,active height or depth ft,full width ft,full height or depth ft,full long ft,diagonal in,axial ft,slant ft,throw ratio,nominal TR,min ft,max ft,min +5% ft,max -5% ft,magnitude shift %,active px,near coefficient,near subtract m,far coefficient,far subtract m
+P1,House rail,Column pair 1,portrait,PT-RZ120L,ET-DLE170,-18,-36,11.5,-18,9,10,9,20,13.75,22,22,311.3,45,45.025,2.0455,1.71–2.41,38.43,53.76,40.35,51.07,6.82,785 × 1745,1.4906,0.0746,2.0814,0.0725
+P2,House rail,Column pair 2,portrait,PT-RZ120L,ET-DLE170,-9,-36,11.5,-9,18,10,9,20,15.625,25,25,353.8,54,54.021,2.16,1.71–2.41,43.7,61.12,45.89,58.06,6.0,691 × 1536,1.4906,0.0746,2.0814,0.0725
+P3,House rail,Column pair 3,portrait,PT-RZ120L,ET-DLE170,9,-36,11.5,9,18,10,9,20,15.625,25,25,353.8,54,54.021,2.16,1.71–2.41,43.7,61.12,45.89,58.06,6.0,691 × 1536,1.4906,0.0746,2.0814,0.0725
+P4,House rail,Column pair 4,portrait,PT-RZ120L,ET-DLE170,18,-36,11.5,18,9,10,9,20,13.75,22,22,311.3,45,45.025,2.0455,1.71–2.41,38.43,53.76,40.35,51.07,6.82,785 × 1745,1.4906,0.0746,2.0814,0.0725
+P5,Apron truss,Cyc,front,PT-RZ120L,ET-DLE060,0,-1.4,20,0,28,12,42,24,42.3,26.437499999999996,42.3,598.6,29.4,30.469,0.695,0.6–0.801,26.53,34.98,27.86,33.23,30.26,1906 × 1089,0.5354,0.0549,0.7047,0.0518

@@ -1,0 +1,2 @@
+﻿ID,location,target,orientation,body,lens,lens X ft,lens Y ft,lens Z ft,target X ft,target Y ft,target Z ft,active width ft,active height or depth ft,full width ft,full height or depth ft,full long ft,diagonal in,axial ft,slant ft,throw ratio,nominal TR,min ft,max ft,min +5% ft,max -5% ft,magnitude shift %,active px,near coefficient,near subtract m,far coefficient,far subtract m
+P1,Overhead grid,Conveyor,down,PT-RZ120L,ET-DLE085,0,8,22,0,8,0,24,12,25,15.625,25,353.8,22,22.0,0.88,0.782–0.977,20.08,24.91,21.08,23.66,0,1843 × 922,0.6865,0.0471,0.8498,0.0442

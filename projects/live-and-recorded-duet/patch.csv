@@ -1,0 +1,2 @@
+﻿source,transmit,receive,destination,surface,adjustment,pixels at proposed 60 Hz,reserved IP /24
+M1 O1,TX1,RX1,P1 / PT-RZ120L,Grey scrim,Rotate 90° + mirror,1920 × 1200,10.77.0.31

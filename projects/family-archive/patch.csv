@@ -1,0 +1,4 @@
+﻿source,transmit,receive,destination,surface,adjustment,pixels at proposed 60 Hz,reserved IP /24
+M1 O1,TX1,RX1,P1 / PT-RZ120L,Rear wall,Normal,1920 × 1200,10.77.0.31
+M1 O2,TX2,RX2,P2 / PT-RZ120L,Bookcase return,Normal,1920 × 1200,10.77.0.32
+M1 O3,TX3,RX3,P3 / PT-RZ120L,Desk return,Normal,1920 × 1200,10.77.0.33

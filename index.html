@@ -341,6 +341,7 @@ button { cursor:pointer; font-family:inherit; }
   .project-tile, .project-tile.is-wide { grid-column:span 1; }
   .project-tile.is-wide .project-thumbnail { padding-top:72%; }
   .project-tile:first-child { grid-column:1 / -1; }
+  .project-tile:last-child:nth-child(even) { grid-column:1 / -1; }
 }
 @media (max-width:640px) {
   .navbar { padding:0 16px; }
@@ -947,7 +948,6 @@ var ALL_PROJECTS = [
       { src: "assets/images/work/caesar-robe.jpg",         caption: "Costume study: an eagle goldwork robe in real-time cloth." },
       { src: "assets/images/work/caesar-forum-viewer.jpg", caption: "Where it started: the procedural Forum in a Three.js viewer." },
     ] },
-
   { title: "The Self-Aware Room", category: "Creative Technology", role: "Research Fellow", wide: true, thumb: "assets/images/work/sar-mv.jpg",
     description: "A projection-mapped room that responds to the people inside it. CHI Research Fellowship, City Tech, 2026.",
     details: "A projection-mapped room that responds to the people inside it, built for the CHI Research Fellowship at City Tech and supervised by Dr. David B. Smith. Body tracking in Python and OpenCV (Presley Falkenberg) and a Semantic Engine that chooses assets (Sunima) feed my TouchDesigner network over OSC; I map the output onto the room with KantanMapper, across as many as three projectors. I also closed the loop with QLab: one GO sends the command, TouchDesigner changes the clip, and the picture and a confirmation come back over the same network cable. Isaiah handles integration testing.",
@@ -957,7 +957,25 @@ var ALL_PROJECTS = [
       { src: "assets/images/work/sar-moth.jpg",  caption: "My TouchDesigner network for the room." },
       { src: "assets/images/work/sar-river.jpg", caption: "A generative scene, ready to map." },
     ] },
-
+  { title: "R.U.R.", category: "Theater", role: "Set and Projection Designer", wide: true, thumb: "projects/rur/poster.jpg",
+    description: "Karel Čapek's play that gave us the word robot, staged as a factory of screens that resolve into a single face.",
+    details: "Karel Čapek gave the world the word robot in R.U.R. (1920). This speculative design asks what it means for a machine to recognize itself. The set is an industrial black box: steel balconies, a projected conveyor and a wall of 28 screens. A raised hand brings the factory into sync; the test signals resolve into a single face across eight screens, and then the smaller screens go dark and leave the robot looking up at its double. The portrait lives on screens instead of projection, so an actor can cross the floor without breaking the face. Code and some image generation were assisted by ChatGPT Astra.",
+    links: [ { label: "Open the full design", href: "projects/rur/" }, { label: "Drawing set (PDF)", href: "projects/rur/drawings.pdf" } ],
+    media: [
+      { video: "projects/rur/film.mp4", poster: "projects/rur/poster.jpg", caption: "The design in motion. 12 sec, silent." },
+      { src: "projects/rur/still.jpg", wide: true, caption: "The face resolves across the screen wall." },
+      { src: "projects/rur/P01.svg", wide: true, caption: "Design study: house view and cues." },
+      { src: "projects/rur/P02.svg", caption: "Ground plan and projector positions." },
+      { src: "projects/rur/P03.svg", caption: "Section and lens heights." },
+    ] },
+  { title: "Cobble Hill, after dark", category: "Film", role: "Cinematographer and Editor", wide: true,
+    description: "A one-minute mood piece walking through Cobble Hill, Brooklyn, at night. Shot and cut by me, 2026.",
+    details: "Storefronts, bars, a flower stand and the quiet blocks between them. I shot and cut it myself; it's the clearest example of how I see a place, and the same eye I bring to designing a room.",
+    media: [
+      { video: "assets/video/cobble-hill-after-dark.mp4", poster: "assets/images/work/cobble-2.jpg" },
+      { src: "assets/images/work/cobble-1.jpg" },
+      { src: "assets/images/work/cobble-3.jpg" },
+    ] },
   { title: "Circle Jerk", category: "Theater", role: "Assistant Video Engineer",
     description: "Fake Friends at The Connelly Theater, 2021. A hybrid livestream; I was moved up from electrician two days into load-in.",
     details: "I started on this show as a theater electrician and was moved up to assistant video engineer two days into load-in. I worked on the camera systems and video routing for the hybrid livestream, and helped design the camera rig.",
@@ -965,7 +983,6 @@ var ALL_PROJECTS = [
       { src: "assets/images/work/circlejerk-1.jpg", caption: "Photo: Emilio Madrid." },
       { src: "assets/images/work/circlejerk-2.jpg", caption: "Photo: Emilio Madrid." },
     ] },
-
   { title: "Did You Eat?", category: "Theater", role: "Video Technician",
     description: "The Public Theater, 2025. The projections carried the translated Korean dialogue.",
     details: "Video technician at The Public Theater. The projections carried the translated Korean dialogue, so the video system was part of how the audience followed the play.",
@@ -973,7 +990,6 @@ var ALL_PROJECTS = [
       { src: "assets/images/work/didyoueat-1.jpg", caption: "Photo: Emma Zordan." },
       { src: "assets/images/work/didyoueat-2.jpg", caption: "Photo: Emma Zordan." },
     ] },
-
   { title: "My Joy Is Heavy", category: "Theater", role: "Video Crew",
     description: "New York Theatre Workshop, 2026.",
     details: "Video crew at New York Theatre Workshop.",
@@ -981,7 +997,26 @@ var ALL_PROJECTS = [
       { src: "assets/images/work/myjoy-1.jpg", caption: "Photo: Marc J. Franklin." },
       { src: "assets/images/work/myjoy-2.jpg", caption: "Photo: Marc J. Franklin." },
     ] },
-
+  { title: "From the Edit", category: "Film", role: "Video Editor and DIT", wide: true,
+    description: "Four years as a video editor and DIT at MCM Creative, 2019 to 2023, from GRIT BXNG workout videos to The Moth Project.",
+    details: "Four years of editing is where I learned pacing and story. Work includes Johnson & Johnson's Live Healthy, Live Well (assistant editor, 2020) and The Moth Project, a mini-documentary on composer Peter Kiesewalter (primary editor, 2022). One of my first jobs in the city was GRIT BXNG, a boxing studio in Union Square: I was one of three editors cutting more than 100 of the workout videos people trained to in class, all built on a custom template (2019). Other clients include Dove, Mount Sinai Hospital, Schulte Roth & Zabel, the Princess Grace Foundation and Next Big Idea Club.",
+    media: [
+      { src: "assets/images/work/moth-peter.jpg", caption: "The Moth Project, 2022." },
+      { src: "assets/images/work/moth-intro.jpg", caption: "The Moth Project, 2022." },
+      { src: "assets/images/work/jj-story.jpg",   caption: "Johnson & Johnson, Live Healthy, Live Well, 2020." },
+    ] },
+  { title: "Street Scene", category: "Theater", role: "Set and Projection Designer", wide: true, thumb: "projects/street-scene/poster.jpg",
+    description: "Elmer Rice's city block on a white brownstone. Wind, brick and lamplight are all projected onto one facade.",
+    details: "Elmer Rice's Street Scene (1929) places a whole neighborhood on one front stoop. This speculative design begins with a white brownstone and allows light to build the city around it. The shadows of branches and laundry arrive first; brick follows, and at dusk the windows light one at a time. Wind, brick and windows are separate layers of media, so each can be cued on its own. Two projectors cover the 42 × 32 ft facade and meet over the door. Code and some image generation were assisted by ChatGPT Astra.",
+    links: [ { label: "Open the full design", href: "projects/street-scene/" }, { label: "Drawing set (PDF)", href: "projects/street-scene/drawings.pdf" } ],
+    media: [
+      { video: "projects/street-scene/film.mp4", poster: "projects/street-scene/poster.jpg", caption: "The design in motion. 16 sec, silent." },
+      { video: "projects/street-scene/shadow-pass.mp4", poster: "projects/street-scene/shadow.jpg", caption: "The shadow layer on its own: branches, wires and laundry in the wind." },
+      { src: "projects/street-scene/still.jpg", wide: true, caption: "Dusk: the windows are lit in sequence." },
+      { src: "projects/street-scene/P01.svg", wide: true, caption: "Design study: house view and cues." },
+      { src: "projects/street-scene/P02.svg", caption: "Ground plan and projector positions." },
+      { src: "projects/street-scene/P03.svg", caption: "Section and lens heights." },
+    ] },
   { title: "Where the Actor Stands", category: "Theater", role: "Researcher and 3D Artist",
     description: "Ten virtual rehearsal worlds and two theatrical sets, RENT and Hamlet, built to find out how much room a line needs. Independent study, City Tech, 2026.",
     details: "I built ten worlds in Blender around a floor small enough to cross in a few steps. Then I took two sets, RENT and Hamlet, and looked at them from seats the original drawings couldn't show me. I kept the floor marks visible, took a camera around each set and compared the view with the plan. The walk to the throne in Hamlet came down to twenty steps; I took those steps out of the castle and turned them into a printable 1:50 scale model. Supervised by Dr. David B. Smith.",
@@ -995,7 +1030,6 @@ var ALL_PROJECTS = [
       { src: "assets/images/work/actor-wood.jpg",  caption: "A Midsummer Night's Dream." },
       { src: "assets/images/work/actor-toys.jpg",  caption: "Small enough to hide." },
     ] },
-
   { title: "A Real Boy", category: "Theater", role: "Assistant Stage Manager",
     description: "Ivy Theatre Company at 59E59, 2017. I also helped build the set and cared for the marionettes.",
     details: "Assistant stage manager at 59E59 Theaters. I also helped build the set and maintained the marionettes through the run.",
@@ -1003,7 +1037,6 @@ var ALL_PROJECTS = [
       { src: "assets/images/work/arealboy-1.jpg", caption: "Photo: Heidi Bohnenkamp." },
       { src: "assets/images/work/arealboy-2.jpg", caption: "Photo: Heidi Bohnenkamp." },
     ] },
-
   { title: "EasyCaption", category: "Creative Technology", role: "Designer and Developer",
     description: "A browser-based captioning and teleprompter tool I designed and built for accessible performances at The Public Theater.",
     details: "The Public needed a simple way to caption accessible performances, so I built one. The operator can revise text live during a show, the audience gets full-screen captions, and it runs offline. Captioning was on the future-work list of my 2024 research paper; this is where it ended up. Also in progress: LightDraft, a lighting documentation tool, and StageOS, a show control dashboard.",
@@ -1012,54 +1045,17 @@ var ALL_PROJECTS = [
       { src: "assets/images/work/easycaption-display.jpg", caption: "What the audience sees." },
       { src: "assets/images/work/easycaption-landing.jpg", caption: "The start screen." },
     ] },
-
-  { title: "Cobble Hill, after dark", category: "Film", role: "Cinematographer and Editor", wide: true,
-    description: "A one-minute mood piece walking through Cobble Hill, Brooklyn, at night. Shot and cut by me, 2026.",
-    details: "Storefronts, bars, a flower stand and the quiet blocks between them. I shot and cut it myself; it's the clearest example of how I see a place, and the same eye I bring to designing a room.",
+  { title: "Julius Caesar", category: "Theater", role: "Set and Projection Designer", wide: true, thumb: "projects/julius-caesar/poster.jpg",
+    description: "Antony addresses a crowd that lives in the stone. Faces and fire climb the columns of the forum.",
+    details: "In Act 3 of Julius Caesar, a speech turns a crowd into a mob. This speculative design places that crowd inside the architecture. Faces are projected onto the columns of a raked forum, cool as stone while Antony begins; heat then climbs from the bases until the building itself appears to answer him. Four projectors serve the columns and a fifth colors the cyc, so the speaker remains clear at the center of the stage. Code and some image generation were assisted by ChatGPT Astra.",
+    links: [ { label: "Open the full design", href: "projects/julius-caesar/" }, { label: "Drawing set (PDF)", href: "projects/julius-caesar/drawings.pdf" } ],
     media: [
-      { video: "assets/video/cobble-hill-after-dark.mp4", poster: "assets/images/work/cobble-2.jpg" },
-      { src: "assets/images/work/cobble-1.jpg" },
-      { src: "assets/images/work/cobble-3.jpg" },
+      { video: "projects/julius-caesar/film.mp4", poster: "projects/julius-caesar/poster.jpg", caption: "The design in motion. 8 sec, silent." },
+      { src: "projects/julius-caesar/still.jpg", wide: true, caption: "The forum in flames, seen from the house." },
+      { src: "projects/julius-caesar/P01.svg", wide: true, caption: "Design study: house view and cues." },
+      { src: "projects/julius-caesar/P02.svg", caption: "Ground plan and projector positions." },
+      { src: "projects/julius-caesar/P03.svg", caption: "Section and lens heights." },
     ] },
-
-  { title: "From the Edit", category: "Film", role: "Video Editor and DIT", wide: true,
-    description: "Four years as a video editor and DIT at MCM Creative, 2019 to 2023, from GRIT BXNG workout videos to The Moth Project.",
-    details: "Four years of editing is where I learned pacing and story. Work includes Johnson & Johnson's Live Healthy, Live Well (assistant editor, 2020) and The Moth Project, a mini-documentary on composer Peter Kiesewalter (primary editor, 2022). One of my first jobs in the city was GRIT BXNG, a boxing studio in Union Square: I was one of three editors cutting more than 100 of the workout videos people trained to in class, all built on a custom template (2019). Other clients include Dove, Mount Sinai Hospital, Schulte Roth & Zabel, the Princess Grace Foundation and Next Big Idea Club.",
-    media: [
-      { src: "assets/images/work/moth-peter.jpg", caption: "The Moth Project, 2022." },
-      { src: "assets/images/work/moth-intro.jpg", caption: "The Moth Project, 2022." },
-      { src: "assets/images/work/jj-story.jpg",   caption: "Johnson & Johnson, Live Healthy, Live Well, 2020." },
-    ] },
-
-  { title: "The Dan Fogler 4DXperience", category: "Audio", role: "Producer and Audio Editor",
-    description: "Producer and audio editor on Dan Fogler's podcast, including S8, Episode 6 with Max Brooks, 2023.",
-    details: "I produced The Dan Fogler 4DXperience, Dan Fogler's podcast for people who love movies: I edited and balanced each episode's audio and distributed the show through Megaphone. Give the Max Brooks episode a listen: S8, Episode 6, Facing Future Fears, where the author of World War Z talks about his new Minecraft book.",
-    links: [ { label: "Listen on Apple Podcasts", href: "https://podcasts.apple.com/us/podcast/s8-episode-6-facing-future-fears-with-max-brooks/id1145191833?i=1000635555650" } ],
-    media: [
-      { embed: "https://embed.podcasts.apple.com/us/podcast/s8-episode-6-facing-future-fears-with-max-brooks/id1145191833?i=1000635555650&theme=dark", height: 175,
-        caption: "S8, Episode 6: Facing Future Fears with Max Brooks." },
-      { src: "assets/images/work/4dx-artwork.jpg", caption: "Show artwork by Randy Martinez.", small: true },
-    ] },
-
-  { title: "Peephole and Rainman", category: "Creative Technology", role: "Designer and Fabricator",
-    description: "A display shaped like a door peephole, built by hand and then rebuilt as an interactive piece. MTEC 2250 and MTEC 2280.",
-    details: "Peephole began during the pandemic: a display shaped like a door peephole, so the viewer feels they are looking out into a different world. I went from sketches to chipboard to CAD to 3D prints, then rebuilt it after a failed print (MTEC 2250, 2024). It came back as Rainman (MTEC 2280, 2025): two knobs on an ESP32 set the temperature of a stickman's shower, and a particle system changes with it.",
-    media: [
-      { src: "assets/images/work/peephole-chipboard.jpg", caption: "Chipboard prototype." },
-      { src: "assets/images/work/peephole-print.jpg",     caption: "Printed, with a fisheye lens." },
-      { src: "assets/images/work/peephole-cad.jpg",       caption: "Modeled for 3D printing." },
-      { src: "assets/images/work/peephole-demo.jpg",      caption: "Demoed and tweaked." },
-      { src: "assets/images/work/rainman-view.jpg",       caption: "Rainman: the view through the peephole." },
-      { src: "assets/images/work/rainman-box.jpg",        caption: "Rainman: the printed control box." },
-    ] },
-
-  { title: "A Full Lighting Plot", category: "Theater", role: "Lighting Designer",
-    description: "67 fixtures, eight types. Drafted in Vectorworks, with paperwork in Lightwright and a patch for an ETC Eos. ENT 1250, 2026.",
-    details: "My final for Lighting Technology at City Tech: front of house and three electrics, drafted in Vectorworks, with paperwork in Lightwright and a patch built for an ETC Eos console. Moving lights (Martin ERA 300s, Robe MegaPointes and Spiiders, Vari-Lites) alongside ETC Source Four LEDs and Halcyons. The point is that I can take a design from drafting to paperwork to a console.",
-    media: [
-      { src: "assets/images/work/lighting-plot.jpg", caption: "The plot, in Vectorworks." },
-    ] },
-
   { title: "The Insomnia Channel", category: "Film", role: "Creative Director", wide: true,
     description: "An asset production pipeline for a channel in development: a cut-paper theater after dark, with one light, one figure and a set that remembers wrong. 2026.",
     details: "This is the machinery behind a channel I'm developing. Scenes are built from code as layered Krita files, rendered, reviewed and sent back. The first round taught the rule that everything follows: each scene declares one light, and every shadow is projected from it. The narrator is a puppet of 15 parts, cut from my own profile; the glasses are the one place light passes through. The only color allowed is an ember, on a light that exists in the scene. AI agents do the building and a separate agent reviews what they make; I set the direction, the rules and the look.",
@@ -1071,14 +1067,49 @@ var ALL_PROJECTS = [
       { src: "assets/images/work/somnus-review.jpg", wide: true, caption: "The doorway, before and after the one-light rule." },
       { video: "assets/video/somnus-wordmark.mp4", poster: "assets/images/work/somnus-wordmark.jpg", caption: "INSOMNIA becomes SOMNUS: a wordmark study." },
     ] },
-
+  { title: "The Dan Fogler 4DXperience", category: "Audio", role: "Producer and Audio Editor",
+    description: "Producer and audio editor on Dan Fogler's podcast, including S8, Episode 6 with Max Brooks, 2023.",
+    details: "I produced The Dan Fogler 4DXperience, Dan Fogler's podcast for people who love movies: I edited and balanced each episode's audio and distributed the show through Megaphone. Give the Max Brooks episode a listen: S8, Episode 6, Facing Future Fears, where the author of World War Z talks about his new Minecraft book.",
+    links: [ { label: "Listen on Apple Podcasts", href: "https://podcasts.apple.com/us/podcast/s8-episode-6-facing-future-fears-with-max-brooks/id1145191833?i=1000635555650" } ],
+    media: [
+      { embed: "https://embed.podcasts.apple.com/us/podcast/s8-episode-6-facing-future-fears-with-max-brooks/id1145191833?i=1000635555650&theme=dark", height: 175,
+        caption: "S8, Episode 6: Facing Future Fears with Max Brooks." },
+      { src: "assets/images/work/4dx-artwork.jpg", caption: "Show artwork by Randy Martinez.", small: true },
+    ] },
+  { title: "Peephole and Rainman", category: "Creative Technology", role: "Designer and Fabricator",
+    description: "A display shaped like a door peephole, built by hand and then rebuilt as an interactive piece. MTEC 2250 and MTEC 2280.",
+    details: "Peephole began during the pandemic: a display shaped like a door peephole, so the viewer feels they are looking out into a different world. I went from sketches to chipboard to CAD to 3D prints, then rebuilt it after a failed print (MTEC 2250, 2024). It came back as Rainman (MTEC 2280, 2025): two knobs on an ESP32 set the temperature of a stickman's shower, and a particle system changes with it.",
+    media: [
+      { src: "assets/images/work/peephole-chipboard.jpg", caption: "Chipboard prototype." },
+      { src: "assets/images/work/peephole-print.jpg",     caption: "Printed, with a fisheye lens." },
+      { src: "assets/images/work/peephole-cad.jpg",       caption: "Modeled for 3D printing." },
+      { src: "assets/images/work/peephole-demo.jpg",      caption: "Demoed and tweaked." },
+      { src: "assets/images/work/rainman-view.jpg",       caption: "Rainman: the view through the peephole." },
+      { src: "assets/images/work/rainman-box.jpg",        caption: "Rainman: the printed control box." },
+    ] },
+  { title: "A Full Lighting Plot", category: "Theater", role: "Lighting Designer",
+    description: "67 fixtures, eight types. Drafted in Vectorworks, with paperwork in Lightwright and a patch for an ETC Eos. ENT 1250, 2026.",
+    details: "My final for Lighting Technology at City Tech: front of house and three electrics, drafted in Vectorworks, with paperwork in Lightwright and a patch built for an ETC Eos console. Moving lights (Martin ERA 300s, Robe MegaPointes and Spiiders, Vari-Lites) alongside ETC Source Four LEDs and Halcyons. The point is that I can take a design from drafting to paperwork to a console.",
+    media: [
+      { src: "assets/images/work/lighting-plot.jpg", caption: "The plot, in Vectorworks." },
+    ] },
+  { title: "The Tempest", category: "Theater", role: "Set and Projection Designer", wide: true, thumb: "projects/the-tempest/poster.jpg",
+    description: "Prospero's magic as shadow play on a ship's torn sail.",
+    details: "Prospero's magic in The Tempest is a form of theater: he raises a storm, and everyone believes it. This speculative design gives him one surface to work with, the sail of a wrecked ship. When he raises a hand, a flock of shadows leaves the rigging and crosses the canvas toward a spirit many times their size. Two projectors cover the sail. The design proposes hand tracking for the flock, with an operator ready to release it by hand if the tracking is lost. Code and some image generation were assisted by ChatGPT Astra.",
+    links: [ { label: "Open the full design", href: "projects/the-tempest/" }, { label: "Drawing set (PDF)", href: "projects/the-tempest/drawings.pdf" } ],
+    media: [
+      { video: "projects/the-tempest/film.mp4", poster: "projects/the-tempest/poster.jpg", caption: "The design in motion. 8 sec, silent." },
+      { src: "projects/the-tempest/still.jpg", wide: true, caption: "The flock crosses the sail." },
+      { src: "projects/the-tempest/P01.svg", wide: true, caption: "Design study: house view and cues." },
+      { src: "projects/the-tempest/P02.svg", caption: "Ground plan and projector positions." },
+      { src: "projects/the-tempest/P03.svg", caption: "Section and lens heights." },
+    ] },
   { title: "LOOM", category: "Games", role: "Designer and Writer", wide: true,
     description: "A classless, modular tabletop RPG. Designer and writer, Panacea Gaming Collective. Beta 1.0, 2025.",
     details: "A classless, modular tabletop RPG with a core ruleset plus Flux, Spellweaver and Hero modules. I designed and wrote it with the Panacea Gaming Collective. Games are where my interest in player agency comes from; I've run campaigns as a Dungeon Master for more than ten years.",
     media: [
       { src: "assets/images/work/loom-sheet.jpg", caption: "The LOOM character sheet." },
     ] },
-
   { title: "Slip and Grip", category: "Games", role: "Designer and Developer",
     description: "A 3D puzzle game made in Unity for the browser. MTEC 3150, 2025.",
     details: "A 3D puzzle game made in Unity for MTEC 3150 at City Tech. It plays in the browser.",
@@ -1086,7 +1117,6 @@ var ALL_PROJECTS = [
     media: [
       { src: "assets/images/work/slipgrip.jpg", caption: "In the game." },
     ] },
-
   { title: "Ratfish", category: "Games", role: "Writer and Designer",
     description: "Half rat, half fish, all heart. An illustrated dating game you play by swiping, on a stolen phone, in a sewer.",
     details: "You are the Ratfish: torso of a rat, legs of a fish, a heart that refuses to give up. A phone falls through the sewer grate with a dating app still open, and it belongs to a man named Chad. You swipe through six matches, one of them a toaster, and every choice leads to a date, a block or another swipe. It began as a text game written in Ink in 2025. This edition turns it into a grimy picture book for your phone, with 39 scenes and five endings. It is Version 2, a playable storyboard: the illustrations are temporary, AI-assisted stand-ins based on my notebook sketches, and I plan to redraw every scene by hand for Version 3. Contains strong language.",
@@ -1100,7 +1130,6 @@ var ALL_PROJECTS = [
       { src: "assets/images/work/ratfish-enid-date-friends.jpg", caption: "Enid, after the ritual." },
       { src: "assets/images/work/ratfish-mikael-date-end.jpg", caption: "Mikael did not take it well." },
     ] },
-
   { title: "Grapplonaut", category: "Games", role: "Designer and Developer",
     description: "A browser game on itch.io.",
     details: "A browser game. Play it on itch.io.",
@@ -1108,17 +1137,6 @@ var ALL_PROJECTS = [
     media: [
       { src: "assets/images/work/grapplonaut-title.jpg", caption: "Grapplonaut." },
     ] },
-
-  { title: "Xenoculture", category: "Creative Technology", role: "Researcher", wide: true, thumb: "assets/images/work/xeno-seed2.jpg",
-    description: "A simulation of beings with no bodies, names or human drives, built to see whether anything like culture appears when nobody rewards it. City Tech, 2026.",
-    details: "The Self-Aware Room has to make sense of signals nobody defined for it. Xenoculture strips that problem down: simple processes live in 64 cells, share an 8-symbol alphabet, and make, copy and forget 12-symbol patterns. Culture is measured, never rewarded. I ran two worlds for 100,000 steps each. One became open and quiet, and its art collapsed into a single repeated symbol; the other became closed and expressive, with five times the drive to make art. Then I gave the second world bodies. After 150 generations their art had become the way they walked: with it they crossed a median of 1.09 meters, and with it switched off, 0.19. Nobody reached the end. Made for the Center for Holistic Integration.",
-    media: [
-      { video: "assets/video/xenoculture-two-worlds.mp4", poster: "assets/images/work/xeno-worlds.jpg", caption: "Two worlds after 100,000 steps. Every rosette is one being, drawn from its own data." },
-      { video: "assets/video/xenoculture-bodies.mp4", poster: "assets/images/work/xeno-bodies.jpg", caption: "The second world with bodies, at the start and 150 generations later." },
-      { src: "assets/images/work/xeno-seed2.jpg",  caption: "Seed 2, the quiet world." },
-      { src: "assets/images/work/xeno-charts.jpg", caption: "What changed, against a control with no history." },
-    ] },
-
   { title: "Aquila", category: "Creative Technology", role: "Designer and Developer", wide: true,
     description: "One desktop application for the whole creative process: captions, sketching, notes, show control, body tracking and projection mapping, all talking to each other. In development, 2026.",
     details: "Every department in a theater works in a different program, from a different company, with a different idea of who owns the work. Aquila is the tool that works the way the art does. Six tools run today: Caption, Sketch, Notes, ControlHub, MediaPipe and Map. They speak the same language, so one cue can move the captions, the projections and another program at the same time over OSC, MIDI, DMX or timecode. Speech recognition runs on the computer itself; after setup it works with the network cable unplugged. It grew out of EasyCaption and my show control work on the Self-Aware Room, and it's a working version 0.1.",
@@ -1129,7 +1147,17 @@ var ALL_PROJECTS = [
       { src: "assets/images/work/aquila-caption.jpg",    caption: "Caption: a script becomes cues." },
       { src: "assets/images/work/aquila-home.jpg",       caption: "Home: the tools, the displays and the network." },
     ] },
-
+  { title: "Ghosts", category: "Theater", role: "Set and Projection Designer", wide: true, thumb: "projects/ghosts/poster.jpg",
+    description: "Henrik Ibsen's parlor, where words settle into the wallpaper before the room lets them go.",
+    details: "Henrik Ibsen's Ghosts (1881) is about what a family inherits and what it refuses to say. This speculative design allows the room to say it. A sentence settles into the wallpaper of a realistic parlor, holds and then fades; a light passes over the father's portrait; and the final line appears on the wet window. The two sentences never share the stage, because the silence between them is part of the design. Code and some image generation were assisted by ChatGPT Astra.",
+    links: [ { label: "Open the full design", href: "projects/ghosts/" }, { label: "Drawing set (PDF)", href: "projects/ghosts/drawings.pdf" } ],
+    media: [
+      { video: "projects/ghosts/film.mp4", poster: "projects/ghosts/poster.jpg", caption: "The design in motion. 8 sec, silent." },
+      { src: "projects/ghosts/still.jpg", wide: true, caption: "The first line settles into the wallpaper." },
+      { src: "projects/ghosts/P01.svg", wide: true, caption: "Design study: house view and cues." },
+      { src: "projects/ghosts/P02.svg", caption: "Ground plan and projector positions." },
+      { src: "projects/ghosts/P03.svg", caption: "Section and lens heights." },
+    ] },
   { title: "Agora", category: "Creative Technology", role: "Designer and Developer", thumb: "assets/images/work/agora-question.jpg",
     description: "An interactive classroom run like a show: the laptop is the stage, the phone is in the action, and the instructor calls the cues. Working prototype, 2026.",
     details: "A lecture has a run of show, so I gave it one. The instructor works from a director's console; when the lecture reaches a cue it holds, the instructor presses GO, and the question lands on every student's phone. Students can answer, ask anonymously, or say \"I need clarification\" without raising a hand, and the class pulse stays hidden until at least three people have sent something. It also has a projector view for the room, a lecture studio for building the timeline, and a study workspace for afterward. Class playback, cues, quizzes and phones all work in the prototype; live video is next.",
@@ -1140,7 +1168,17 @@ var ALL_PROJECTS = [
       { src: "assets/images/work/agora-phone.jpg",     caption: "The question and the results, on the phone." },
       { src: "assets/images/work/agora-projector.jpg", caption: "The projector view, for people in the room." },
     ] },
-
+  { title: "Family Archive", category: "Theater", role: "Set and Projection Designer", thumb: "projects/family-archive/poster.jpg",
+    description: "An apartment that remembers. A photograph held in one hand becomes the largest object in the room.",
+    details: "Family Archive is an original piece about how a small photograph can fill a room. A woman sits alone in her apartment with a print in her hand, and the walls slowly fill with the letters and portraits it brings back. When she reaches for the lamp, one face takes over the entire wall. The speculative design uses three projectors, one for each wall, and masks the chair and bookcase so that the images belong to the room. Code and some image generation were assisted by ChatGPT Astra.",
+    links: [ { label: "Open the full design", href: "projects/family-archive/" }, { label: "Drawing set (PDF)", href: "projects/family-archive/drawings.pdf" } ],
+    media: [
+      { video: "projects/family-archive/film.mp4", poster: "projects/family-archive/poster.jpg", caption: "The design in motion. 8 sec, silent." },
+      { src: "projects/family-archive/still.jpg", wide: true, caption: "The walls fill with letters and portraits." },
+      { src: "projects/family-archive/P01.svg", wide: true, caption: "Design study: house view and cues." },
+      { src: "projects/family-archive/P02.svg", caption: "Ground plan and projector positions." },
+      { src: "projects/family-archive/P03.svg", caption: "Section and lens heights." },
+    ] },
   { title: "HereToHelp", category: "Creative Technology", role: "Designer and Developer",
     description: "An app for asking a neighbor for a hand, and for finding someone nearby who needs one. MTEC 3200, 2026.",
     details: "I interviewed nine people about asking for help, and six of them said that asking was hard or held them back. HereToHelp makes the asking small: post what you need, pick a time, and it shows on a map near your block, never at your exact address. Someone nearby can offer, chat first and bring a buddy. I took it from interviews to storyboard, wireframes, brand and a working app.",
@@ -1150,7 +1188,37 @@ var ALL_PROJECTS = [
       { src: "assets/images/work/heretohelp-storyboard.jpg", caption: "The storyboard." },
       { src: "assets/images/work/heretohelp-home.jpg", caption: "The first screen, on a phone." },
     ] },
-
+  { title: "Everyman", category: "Theater", role: "Set and Projection Designer", wide: true, thumb: "projects/everyman/still.jpg",
+    description: "A medieval morality play told with five shafts of light, each carrying a face.",
+    details: "In the fifteenth-century morality play Everyman, a man is called to account and his companions abandon him. This speculative design makes each companion a face suspended in a shaft of light. They leave one at a time, and the floor holds the light of each one for a moment after the face has gone. Five compact projectors draw the circles on the floor, and a sixth places the faces on strips of fine mesh. The stage ends with one person, still lit. Code and some image generation were assisted by ChatGPT Astra.",
+    links: [ { label: "Open the full design", href: "projects/everyman/" }, { label: "Drawing set (PDF)", href: "projects/everyman/drawings.pdf" } ],
+    media: [
+      { video: "projects/everyman/film.mp4", poster: "projects/everyman/poster.jpg", caption: "The design in motion. 8 sec, silent." },
+      { src: "projects/everyman/still.jpg", wide: true, caption: "All five companions are present." },
+      { src: "projects/everyman/P01.svg", wide: true, caption: "Design study: house view and cues." },
+      { src: "projects/everyman/P02.svg", caption: "Ground plan and projector positions." },
+      { src: "projects/everyman/P03.svg", caption: "Section and lens heights." },
+    ] },
+  { title: "Xenoculture", category: "Creative Technology", role: "Researcher", wide: true, thumb: "assets/images/work/xeno-seed2.jpg",
+    description: "A simulation of beings with no bodies, names or human drives, built to see whether anything like culture appears when nobody rewards it. City Tech, 2026.",
+    details: "The Self-Aware Room has to make sense of signals nobody defined for it. Xenoculture strips that problem down: simple processes live in 64 cells, share an 8-symbol alphabet, and make, copy and forget 12-symbol patterns. Culture is measured, never rewarded. I ran two worlds for 100,000 steps each. One became open and quiet, and its art collapsed into a single repeated symbol; the other became closed and expressive, with five times the drive to make art. Then I gave the second world bodies. After 150 generations their art had become the way they walked: with it they crossed a median of 1.09 meters, and with it switched off, 0.19. Nobody reached the end. Made for the Center for Holistic Integration.",
+    media: [
+      { video: "assets/video/xenoculture-two-worlds.mp4", poster: "assets/images/work/xeno-worlds.jpg", caption: "Two worlds after 100,000 steps. Every rosette is one being, drawn from its own data." },
+      { video: "assets/video/xenoculture-bodies.mp4", poster: "assets/images/work/xeno-bodies.jpg", caption: "The second world with bodies, at the start and 150 generations later." },
+      { src: "assets/images/work/xeno-seed2.jpg",  caption: "Seed 2, the quiet world." },
+      { src: "assets/images/work/xeno-charts.jpg", caption: "What changed, against a control with no history." },
+    ] },
+  { title: "Live and Recorded Duet", category: "Theater", role: "Set and Projection Designer", thumb: "projects/live-and-recorded-duet/poster.jpg",
+    description: "A conversation between a live performer and a recorded partner who answers slightly too late.",
+    details: "Can a live performer and a recorded one share a scene? In this original piece, a woman sits across from a man who exists only on a scrim. He listens, waits slightly too long and replies. The speculative design depends on that delay, along with an eyeline that both of them must keep. One projector works from behind the scrim, so the seated performer never blocks the beam. Code and some image generation were assisted by ChatGPT Astra.",
+    links: [ { label: "Open the full design", href: "projects/live-and-recorded-duet/" }, { label: "Drawing set (PDF)", href: "projects/live-and-recorded-duet/drawings.pdf" } ],
+    media: [
+      { video: "projects/live-and-recorded-duet/film.mp4", poster: "projects/live-and-recorded-duet/poster.jpg", caption: "The design in motion. 8 sec, silent." },
+      { src: "projects/live-and-recorded-duet/still.jpg", wide: true, caption: "The duet from behind the scrim, with the projector in view." },
+      { src: "projects/live-and-recorded-duet/P01.svg", wide: true, caption: "Design study: house view and cues." },
+      { src: "projects/live-and-recorded-duet/P02.svg", caption: "Ground plan and projector positions." },
+      { src: "projects/live-and-recorded-duet/P03.svg", caption: "Section and lens heights." },
+    ] },
   { title: "Chalice Reader", category: "Creative Technology", role: "Designer and Developer",
     description: "A calm, distraction-free library of 1,251 Unitarian Universalist readings, made for practicing between Sundays. MTEC 3200, 2026.",
     details: "A reader for the Unitarian Universalist Association's WorshipWeb readings, with search, topics, adjustable type, a highlighter, notes, and a toolbar that gets out of the way. I built it from seven interviews. The Word Atlas counts every word in the library to show what the readings keep coming back to. A student project, not affiliated with the UUA; the readings belong to their authors.",
@@ -1159,7 +1227,18 @@ var ALL_PROJECTS = [
       { src: "assets/images/work/chalice-library.jpg", caption: "The library." },
       { src: "assets/images/work/chalice-topics.jpg",  caption: "Browsing by topic." },
       { src: "assets/images/work/chalice-atlas.jpg",   caption: "The Word Atlas." },
-    ] }
+    ] },
+  { title: "Interactive Tabletop", category: "Games", role: "Set and Projection Designer", thumb: "projects/interactive-tabletop/poster.jpg",
+    description: "A projected map for tabletop role-playing games. The fog clears as the players explore.",
+    details: "Every tabletop role-playing game contains a map that the players cannot see yet. This speculative design projects that map onto the table, covers it in fog and clears it one room at a time as a point of light moves. A single ceiling projector covers an 8 × 4 ft surface for six seats. In the first build, the game master reveals each room with a click; a camera could follow the light in a later version. Code and some image generation were assisted by ChatGPT Astra.",
+    links: [ { label: "Open the full design", href: "projects/interactive-tabletop/" }, { label: "Drawing set (PDF)", href: "projects/interactive-tabletop/drawings.pdf" } ],
+    media: [
+      { video: "projects/interactive-tabletop/film.mp4", poster: "projects/interactive-tabletop/poster.jpg", caption: "The design in motion. 8 sec, silent." },
+      { src: "projects/interactive-tabletop/still.jpg", wide: true, caption: "The map after the route is revealed." },
+      { src: "projects/interactive-tabletop/P01.svg", wide: true, caption: "Design study: house view and cues." },
+      { src: "projects/interactive-tabletop/P02.svg", caption: "Ground plan and projector positions." },
+      { src: "projects/interactive-tabletop/P03.svg", caption: "Section and lens heights." },
+    ] },
 ];
 
 /* ============================================================

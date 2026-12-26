@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#060606"/>
+<link rel="icon" href="../../favicon.ico" sizes="any"/>
+<script>try { if (localStorage.getItem('portfolio-theme') === 'light') document.documentElement.setAttribute('data-theme','light'); } catch (e) {}</script>
+<title>R.U.R. | Gabriel Aguilar</title>
+<meta name="description" content="A raised hand brings the factory into sync. Test signals resolve into a single face; then the smaller screens go dark, and the robot is left looking up at its double."/>
+<link rel="stylesheet" href="../study.css"/>
+</head>
+<body>
+<nav class="bar"><a class="logo" href="../../index.html">G. AGUILAR</a><a href="../../index.html#portfolio">&#8592; Portfolio</a></nav>
+<main>
+<header><p class="label">Set and Projection Design</p><h1>R.U.R.</h1><p class="by">by Karel Čapek</p></header>
+<div class="stage"><video controls playsinline muted loop preload="metadata" poster="poster.jpg" src="film.mp4" aria-label="R.U.R., stage view"></video></div>
+<div class="under"><span class="label">12 seconds, silent</span></div>
+<section class="summary"><p class="lead">A raised hand brings the factory into sync. Test signals resolve into a single face; then the smaller screens go dark, and the robot is left looking up at its double.</p><dl><dt>Set and Projection Designer</dt><dd>Gabriel A. Aguilar</dd><dt>Setting</dt><dd>Industrial black box, 299 seats</dd><dt>Stage</dt><dd>36 × 22 ft, 1 projector and 28 screens</dd><dt>Status</dt><dd>Speculative design</dd></dl></section>
+<h2>Cues</h2><div class="cues"><button class="cue" data-t="0.0"><span class="label">00.0 s</span><strong>Standby</strong><span>The belt draws the first line. Snow fills the banks.</span></button><button class="cue" data-t="4.8"><span class="label">04.8 s</span><strong>Recognition</strong><span>The lead raises a hand. Eight screens resolve together.</span></button><button class="cue" data-t="11.5"><span class="label">11.5 s</span><strong>Isolation</strong><span>Relay sets go dark. Hold the central eyes.</span></button></div>
+<h2>Drawings</h2><div class="tabs"><button class="tab" aria-pressed="true" data-src="P01.svg"><b>P-01</b>Design study</button><button class="tab" aria-pressed="false" data-src="P02.svg"><b>P-02</b>Ground plan</button><button class="tab" aria-pressed="false" data-src="P03.svg"><b>P-03</b>Section</button><button class="tab" aria-pressed="false" data-src="P04.svg"><b>P-04</b>Signal flow</button><button class="tab" aria-pressed="false" data-src="P05.svg"><b>P-05</b>Lens &amp; throw</button><button class="tab" aria-pressed="false" data-src="P06.svg"><b>P-06</b>Patch &amp; tests</button></div>
+<button class="paper" aria-label="Enlarge this drawing"><img src="P01.svg" alt="R.U.R., design study" width="1700" height="1100"/></button>
+<div class="files"><a href="drawings.pdf">Drawing set (PDF)</a><a href="layout.dxf" download>3D layout (DXF)</a><a href="throw.csv" download>Throw table (CSV)</a><a href="patch.csv" download>Patch (CSV)</a><a href="cues.csv" download>Cues (CSV)</a><a href="sources.html">Optical references</a></div>
+<section class="tech"><div><h2>Projection approach</h2><p>One short lens covers the conveyor from the grid. The portrait is carried by screens instead of projection, so an actor can cross the floor without breaking the face.</p><p>The wall holds 28 active screens. Eight larger screens share the face, and 20 smaller screens carry the relays.</p></div><div><h2>Test in the room</h2><p>Flash one frame across every bank of screens. Record the slowest panel with a fast camera, correct for its delay, and then program the ripple.</p><p>The room dimensions are assumptions. Coverage, brightness, access, power and rigging should be confirmed in the venue.</p></div></section>
+</main>
+<footer>Gabriel A. Aguilar, Set and Projection Designer</footer>
+<dialog aria-label="Drawing viewer"><div class="dbar"><span class="dname"></span><button data-a="prev" aria-label="Previous drawing">&#8592;</button><button data-a="next" aria-label="Next drawing">&#8594;</button><button data-a="zoom">Zoom in</button><button data-a="close">Close</button></div><div class="dscroll"><img alt=""/></div></dialog>
+<script src="../study.js"></script>
+</body>
+</html>

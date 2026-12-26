@@ -1,0 +1,6 @@
+﻿source,transmit,receive,destination,surface,adjustment,pixels at proposed 60 Hz,reserved IP /24
+M1 O1,TX1,RX1,P1 / PT-RZ120L,Column pair 1,Rotate 90°,1920 × 1200,10.77.0.31
+M1 O2,TX2,RX2,P2 / PT-RZ120L,Column pair 2,Rotate 90°,1920 × 1200,10.77.0.32
+M1 O3,TX3,RX3,P3 / PT-RZ120L,Column pair 3,Rotate 90°,1920 × 1200,10.77.0.33
+M1 O4,TX4,RX4,P4 / PT-RZ120L,Column pair 4,Rotate 90°,1920 × 1200,10.77.0.34
+M1 O5,TX5,RX5,P5 / PT-RZ120L,Cyc,Normal,1920 × 1200,10.77.0.35

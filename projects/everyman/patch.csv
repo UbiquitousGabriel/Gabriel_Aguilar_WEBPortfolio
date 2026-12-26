@@ -1,0 +1,7 @@
+﻿source,transmit,receive,destination,surface,adjustment,pixels at proposed 60 Hz,reserved IP /24
+M1 O1,TX1,RX1,P1 / PT-VMZ51,Pool 1,Lens down,1920 × 1200,10.77.0.31
+M1 O2,TX2,RX2,P2 / PT-VMZ51,Pool 2,Lens down,1920 × 1200,10.77.0.32
+M1 O3,TX3,RX3,P3 / PT-VMZ51,Pool 3,Lens down,1920 × 1200,10.77.0.33
+M1 O4,TX4,RX4,P4 / PT-VMZ51,Pool 4,Lens down,1920 × 1200,10.77.0.34
+M1 O5,TX5,RX5,P5 / PT-VMZ51,Pool 5,Lens down,1920 × 1200,10.77.0.35
+M1 O6,TX6,RX6,P6 / PT-RZ120L,Five mesh strips,Normal,1920 × 1200,10.77.0.36

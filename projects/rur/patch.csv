@@ -1,0 +1,35 @@
+﻿source,transmit,receive,destination,surface,adjustment,pixels at proposed 60 Hz,reserved IP /24
+M1 O1,TX1,RX1,P1 / PT-RZ120L,Conveyor,Lens down,1920 × 1200,10.77.0.31
+M1 O2,TX2,RX2,VP1 / tile processor,Bank 1 · seven feeds,M01–M07 via HDMI,3840 × 2160,10.77.0.32
+M1 O3,TX3,RX3,VP2 / tile processor,Bank 2 · seven feeds,M08–M14 via HDMI,3840 × 2160,10.77.0.33
+M1 O4,TX4,RX4,VP3 / tile processor,Bank 3 · seven feeds,M15–M21 via HDMI,3840 × 2160,10.77.0.34
+M1 O5,TX5,RX5,VP4 / tile processor,Bank 4 · seven feeds,M22–M28 via HDMI,3840 × 2160,10.77.0.35
+M1 O6,TX6,RX6,LED1 / processor,Rear LED panel,Processor → tiles,1920 × 1080,10.77.0.36
+VP1 HDMI 1,direct,direct,M01,Portrait,Tile crop,Match panel EDID,
+VP1 HDMI 2,direct,direct,M02,Portrait,Tile crop,Match panel EDID,
+VP1 HDMI 3,direct,direct,M03,Portrait,Tile crop,Match panel EDID,
+VP1 HDMI 4,direct,direct,M04,Portrait,Tile crop,Match panel EDID,
+VP1 HDMI 5,direct,direct,M05,Portrait,Tile crop,Match panel EDID,
+VP1 HDMI 6,direct,direct,M06,Portrait,Tile crop,Match panel EDID,
+VP1 HDMI 7,direct,direct,M07,Portrait,Tile crop,Match panel EDID,
+VP2 HDMI 1,direct,direct,M08,Portrait,Tile crop,Match panel EDID,
+VP2 HDMI 2,direct,direct,M09,Relay,Tile crop,Match panel EDID,
+VP2 HDMI 3,direct,direct,M10,Relay,Tile crop,Match panel EDID,
+VP2 HDMI 4,direct,direct,M11,Relay,Tile crop,Match panel EDID,
+VP2 HDMI 5,direct,direct,M12,Relay,Tile crop,Match panel EDID,
+VP2 HDMI 6,direct,direct,M13,Relay,Tile crop,Match panel EDID,
+VP2 HDMI 7,direct,direct,M14,Relay,Tile crop,Match panel EDID,
+VP3 HDMI 1,direct,direct,M15,Relay,Tile crop,Match panel EDID,
+VP3 HDMI 2,direct,direct,M16,Relay,Tile crop,Match panel EDID,
+VP3 HDMI 3,direct,direct,M17,Relay,Tile crop,Match panel EDID,
+VP3 HDMI 4,direct,direct,M18,Relay,Tile crop,Match panel EDID,
+VP3 HDMI 5,direct,direct,M19,Relay,Tile crop,Match panel EDID,
+VP3 HDMI 6,direct,direct,M20,Relay,Tile crop,Match panel EDID,
+VP3 HDMI 7,direct,direct,M21,Relay,Tile crop,Match panel EDID,
+VP4 HDMI 1,direct,direct,M22,Relay,Tile crop,Match panel EDID,
+VP4 HDMI 2,direct,direct,M23,Relay,Tile crop,Match panel EDID,
+VP4 HDMI 3,direct,direct,M24,Relay,Tile crop,Match panel EDID,
+VP4 HDMI 4,direct,direct,M25,Relay,Tile crop,Match panel EDID,
+VP4 HDMI 5,direct,direct,M26,Relay,Tile crop,Match panel EDID,
+VP4 HDMI 6,direct,direct,M27,Relay,Tile crop,Match panel EDID,
+VP4 HDMI 7,direct,direct,M28,Relay,Tile crop,Match panel EDID,

@@ -1,0 +1,2 @@
+﻿ID,location,target,orientation,body,lens,lens X ft,lens Y ft,lens Z ft,target X ft,target Y ft,target Z ft,active width ft,active height or depth ft,full width ft,full height or depth ft,full long ft,diagonal in,axial ft,slant ft,throw ratio,nominal TR,min ft,max ft,min +5% ft,max -5% ft,magnitude shift %,active px,near coefficient,near subtract m,far coefficient,far subtract m
+P1,Ceiling center,Table insert,down,PT-VMZ51,Integral,0,2,13.5,0,2,2.5,8,4,8.4,5.25,8.4,118.9,11.0,11.0,1.3095,1.09–1.77,9.19,14.86,9.65,14.12,0,1829 × 914,0.9371,0.0294,1.5103,0.0319
