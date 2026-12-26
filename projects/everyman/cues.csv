@@ -1,4 +1,4 @@
 ﻿preview seconds,cue,action
-00.0,Company,All five presences and their floor pools are visible.
-03.7,Departure,Groups 1 and 4 have left. The other faces remain.
-07.8,Alone,Release the center last. Keep the actor legible.
+00.0,Company,All five faces and floor circles are lit.
+03.7,Departure,Faces 1 and 4 fade out. The others remain.
+07.8,Alone,The last face fades out. The actor remains lit.

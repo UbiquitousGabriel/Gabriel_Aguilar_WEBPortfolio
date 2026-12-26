@@ -1,4 +1,4 @@
 ﻿preview seconds,cue,action
-00.5,Threshold,Open one pool around the starting piece.
-03.6,Route,Two linked rooms appear as the light moves.
-07.4,Map,The route reaches the final room. Let the fog settle.
+00.5,Threshold,The area around the starting piece is revealed.
+03.6,Route,Two connected rooms are revealed.
+07.4,Map,The final room on the route is revealed.
