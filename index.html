@@ -236,6 +236,20 @@ button { cursor:pointer; font-family:inherit; }
 .portfolio-section-label { font-size:12px; letter-spacing:0.24em; opacity:0.6; text-transform:uppercase; margin-bottom:14px; }
 .portfolio-note { font-size:18px; line-height:1.6; max-width:640px; margin-bottom:36px; }
 .portfolio-note a { text-decoration:underline; text-underline-offset:3px; }
+/* Tabs that filter the work by type. Same look as the nav bar buttons. */
+.portfolio-tabs {
+  display:flex; flex-wrap:wrap; gap:0 32px; margin-bottom:28px;
+  border-bottom:1px solid rgba(var(--ink-rgb),0.14);
+}
+.portfolio-tab {
+  background:none; border:none; border-bottom:1px solid transparent; margin-bottom:-1px;
+  min-height:44px; padding:0; color:var(--ink);
+  font-size:12px; letter-spacing:0.18em; text-transform:uppercase;
+  opacity:0.6; transition:opacity 0.25s, border-color 0.25s;
+}
+.portfolio-tab:hover { opacity:1; }
+.portfolio-tab.is-active { opacity:1; border-bottom-color:var(--ink); }
+.portfolio-tab:focus-visible { opacity:1; outline:1px solid var(--ink); outline-offset:3px; }
 .project-grid {
   display:grid; grid-template-columns:repeat(6,1fr);
   gap:3px; align-items:start;
@@ -353,6 +367,8 @@ button { cursor:pointer; font-family:inherit; }
   .home-page { padding:50px 24px 60px; }
   .home-layout { grid-template-columns:1fr; gap:28px; }
   .portfolio-page { padding:40px 20px 80px; }
+  .portfolio-tabs { gap:0 22px; }
+  .portfolio-tab { letter-spacing:0.12em; }
   .project-grid { grid-template-columns:1fr; }
   .project-resting-strip { min-height:0; }
   .work-page { padding:40px 12px 260px; }
@@ -477,6 +493,8 @@ body, .navbar, .project-tile, #skill-detail-panel { transition:background-color 
 <div class="page" id="page-portfolio">
   <div class="portfolio-page">
     <p class="portfolio-section-label">Selected Work</p>
+    <!-- Tabs injected here from PORTFOLIO_TABS -->
+    <div class="portfolio-tabs" id="portfolio-tabs" role="group" aria-label="Filter work by type"></div>
     <p class="portfolio-note">I keep the descriptions short and sweet. If you want to know more about a project, process, or artistic decision, <a href="mailto:gabrieldoesthis@gmail.com">reach out</a>! I want to talk!</p>
     <!-- Project tiles injected here by buildPortfolioPage() -->
     <div class="project-grid" id="project-grid"></div>
@@ -932,6 +950,19 @@ var ALL_CLUSTERS = [
      assets/images/work/ and assets/video/.
    - links (optional): [{ label, href }] shown in the popup
 ============================================================ */
+/* Tabs at the top of the Portfolio page. Each tab shows every project whose
+   category is in its list. A new category needs to be added to a tab here.
+   Theater projects go under Theatrical Design unless they have crew: true,
+   which puts them under Stagehand. The tile itself still says Theater. */
+var PORTFOLIO_TABS = [
+  { label: "All" },
+  { label: "Theatrical Design",   categories: ["Theater"] },
+  { label: "Stagehand",           categories: ["Stagehand"] },
+  { label: "Creative Technology", categories: ["Creative Technology"] },
+  { label: "Film & Audio",        categories: ["Film", "Audio"] },
+  { label: "Games",               categories: ["Games"] }
+];
+
 var ALL_PROJECTS = [
   { title: "Transposition of the Stage: The Digitization of Live Theater", category: "Creative Technology", role: "Director and Creative Technologist", wide: true, page: "transposition.html",
     description: "A live performance of Mark Antony's funeral oration from Julius Caesar, using a real-time digital double in Unreal Engine 5.8. BTech culmination project, City Tech, 2026.",
@@ -979,21 +1010,21 @@ var ALL_PROJECTS = [
       { src: "assets/images/work/cobble-1.jpg" },
       { src: "assets/images/work/cobble-3.jpg" },
     ] },
-  { title: "Circle Jerk", category: "Theater", role: "Assistant Video Engineer",
+  { title: "Circle Jerk", category: "Theater", crew: true, role: "Assistant Video Engineer",
     description: "A hybrid theater production and livestream by Fake Friends at The Connelly Theater, 2021.",
     details: "A hybrid theater production and livestream by Fake Friends at The Connelly Theater in 2021. I was hired as an electrician and promoted to assistant video engineer two days into load-in. I worked on the cameras and video routing, and contributed to the camera rig design.",
     media: [
       { src: "assets/images/work/circlejerk-1.jpg", caption: "Photo: Emilio Madrid." },
       { src: "assets/images/work/circlejerk-2.jpg", caption: "Photo: Emilio Madrid." },
     ] },
-  { title: "Did You Eat?", category: "Theater", role: "Video Technician",
+  { title: "Did You Eat?", category: "Theater", crew: true, role: "Video Technician",
     description: "A production at The Public Theater, 2025.",
     details: "Did You Eat? was produced at The Public Theater in 2025. I worked as a video technician. The production used projections to display the English translation of the Korean dialogue.",
     media: [
       { src: "assets/images/work/didyoueat-1.jpg", caption: "Photo: Emma Zordan." },
       { src: "assets/images/work/didyoueat-2.jpg", caption: "Photo: Emma Zordan." },
     ] },
-  { title: "My Joy Is Heavy", category: "Theater", role: "Video Crew",
+  { title: "My Joy Is Heavy", category: "Theater", crew: true, role: "Video Crew",
     description: "A production at New York Theatre Workshop, 2026.",
     details: "My Joy Is Heavy was produced at New York Theatre Workshop in 2026. I worked on the video crew.",
     media: [
@@ -1033,7 +1064,7 @@ var ALL_PROJECTS = [
       { src: "assets/images/work/actor-wood.jpg",  caption: "Rehearsal space: forest for A Midsummer Night's Dream." },
       { src: "assets/images/work/actor-toys.jpg",  caption: "Rehearsal space: oversized toy blocks." },
     ] },
-  { title: "A Real Boy", category: "Theater", role: "Assistant Stage Manager",
+  { title: "A Real Boy", category: "Theater", crew: true, role: "Assistant Stage Manager",
     description: "A production by Ivy Theatre Company at 59E59 Theaters, 2017.",
     details: "A Real Boy was produced by Ivy Theatre Company at 59E59 Theaters in 2017. I was the assistant stage manager. I also helped build the set and maintained the marionettes during the run.",
     media: [
@@ -1984,6 +2015,49 @@ function closeSkillPanel() {
    Runs once on first visit to Portfolio page.
 ============================================================ */
 var portfolioIsBuilt = false;
+var portfolioTiles = [];   /* [{ data, tile }] in the order of ALL_PROJECTS */
+
+function buildPortfolioTabs() {
+  var row = document.getElementById('portfolio-tabs');
+  PORTFOLIO_TABS.forEach(function(tab) {
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'portfolio-tab';
+    button.textContent = tab.label;
+    button.addEventListener('click', function() { showPortfolioTab(tab); });
+    tab.button = button;
+    row.appendChild(button);
+  });
+
+  /* Coming back from a project page reopens the tab you left from */
+  var saved = null;
+  try { saved = sessionStorage.getItem('portfolio-tab'); } catch (e) {}
+  var start = PORTFOLIO_TABS.filter(function(tab) { return tab.label === saved; })[0];
+  showPortfolioTab(start || PORTFOLIO_TABS[0]);
+}
+
+function showPortfolioTab(tab) {
+  PORTFOLIO_TABS.forEach(function(other) {
+    other.button.classList.toggle('is-active', other === tab);
+    other.button.setAttribute('aria-pressed', other === tab ? 'true' : 'false');
+  });
+  try { sessionStorage.setItem('portfolio-tab', tab.label); } catch (e) {}
+
+  var shown = portfolioTiles.filter(function(entry) {
+    return !tab.categories || tab.categories.indexOf(entry.data.crew ? 'Stagehand' : entry.data.category) !== -1;
+  });
+
+  /* "All" keeps each project's own `wide` setting. Other tabs pick how many
+     leading tiles are half-width so that every row comes out full. */
+  var wideCount = shown.length % 3 === 0 ? 0 : (shown.length % 3 === 2 ? 2 : 4);
+
+  var grid = document.getElementById('project-grid');
+  grid.textContent = '';
+  shown.forEach(function(entry, i) {
+    entry.tile.classList.toggle('is-wide', tab.categories ? i < wideCount : !!entry.data.wide);
+    grid.appendChild(entry.tile);
+  });
+}
 
 /* Returns an SVG string showing a grey placeholder image with an X */
 function makePlaceholderSVG() {
@@ -2014,8 +2088,6 @@ function categoryLine(projectData) {
 function buildPortfolioPage() {
   if (portfolioIsBuilt) return;
   portfolioIsBuilt = true;
-
-  var grid = document.getElementById('project-grid');
 
   for (var i = 0; i < ALL_PROJECTS.length; i++) {
     (function(projectData, projectIndex) {
@@ -2060,7 +2132,7 @@ function buildPortfolioPage() {
         }
       });
 
-      grid.appendChild(tile);
+      portfolioTiles.push({ data: projectData, tile: tile });
 
       /* Staggered entrance: each tile appears slightly after the previous */
       setTimeout(function() {
@@ -2069,6 +2141,8 @@ function buildPortfolioPage() {
 
     })(ALL_PROJECTS[i], i);
   }
+
+  buildPortfolioTabs();
 }
 
 /* ============================================================
